@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Binario XVI</title>
+<meta name="description" content="Un roguelike nella stazione dell'alta velocità di Bologna Centrale: il tuo treno è in ritardo, e il ritardo è la profondità del dungeon.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0d1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="js/wavedash.js"></script>
+<!-- Achievements: achievements.json, kept and reported by openachievements (vendor/openachievements). -->
+<script src="vendor/openachievements/openachievements.js"></script>
+<script>
+  // Before js/main.js: on Wavedash the library waits for the game's Wavedash.init() to read stats.
+  window.OpenAchievements && OpenAchievements.start({ manifest: 'achievements.json', wasm: 'vendor/openachievements/openachievements.wasm',
+    listTitle: 'Traguardi', toastPosition: 'top-right' });
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <section id="title" class="screen">
+    <div class="title-wrap">
+      <canvas id="title-board" class="dotboard" aria-hidden="true"></canvas>
+      <h1 class="logo"><span class="logo-bin">Binario</span> <span class="logo-num">XVI</span></h1>
+      <p class="subtitle" data-t="ui.subtitle"></p>
+      <canvas id="title-scene" class="title-scene" aria-hidden="true"></canvas>
+      <div class="menu">
+        <button id="btn-continue" class="primary" hidden data-t="ui.continue"></button>
+        <button id="btn-play" class="primary" data-t="ui.play"></button>
+        <button id="btn-card" data-t="ui.card"></button>
+        <button id="btn-ach" data-t="ui.achievements"></button>
+        <button id="btn-how" data-t="ui.how"></button>
+        <div class="row">
+          <button id="btn-lang" class="small"></button>
+          <button id="btn-voice" class="small"></button>
+          <button id="btn-sound" class="small"></button>
+        </div>
+        <div class="install-slot" data-note=""></div>
+      </div>
+      <p class="parody" data-t="ui.parody"></p>
+    </div>
+  </section>
+
+  <section id="classes" class="screen" hidden>
+    <header class="bar"><button class="back small" data-go="title" data-t="ui.back"></button><h2 data-t="ui.choose_class"></h2></header>
+    <div id="class-list" class="class-list"></div>
+    <div id="perk-pick" class="perk-pick"></div>
+    <div class="row start-row">
+      <label class="seed"><span data-t="ui.seed"></span> <input id="seed" type="text" autocomplete="off" spellcheck="false"></label>
+      <button id="btn-start" class="primary" data-t="ui.start"></button>
+    </div>
+  </section>
+
+  <section id="card" class="screen" hidden>
+    <header class="bar"><button class="back small" data-go="title" data-t="ui.back"></button><h2 data-t="ui.card"></h2></header>
+    <div id="card-body"></div>
+  </section>
+
+  <section id="game" class="screen" hidden>
+    <div id="view">
+      <canvas id="map"></canvas>
+      <div id="topline">
+        <span id="clock">--:--</span>
+        <span id="where"></span>
+        <button id="btn-menu" class="small icon" aria-label="Menu">≡</button>
+      </div>
+      <div id="subtitle" class="announce" hidden></div>
+      <div id="toast" hidden></div>
+      <div id="pop" class="pop" hidden></div>
+    </div>
+    <aside id="hud">
+      <canvas id="board" class="dotboard"></canvas>
+      <div id="service" class="service"></div>
+      <div id="stats" class="stats"></div>
+      <div id="bag" class="bag"></div>
+      <ol id="log" class="log"></ol>
+    </aside>
+    <nav id="actions" class="actions"></nav>
+  </section>
+
+  <section id="end" class="screen" hidden>
+    <div class="end-wrap">
+      <canvas id="end-board" class="dotboard" aria-hidden="true"></canvas>
+      <h2 id="end-title"></h2>
+      <p id="end-text" class="end-text"></p>
+      <ul id="end-stats" class="end-stats"></ul>
+      <div id="end-points" class="end-points"></div>
+      <div class="menu">
+        <button id="btn-again" class="primary" data-t="ui.new_run"></button>
+        <button id="btn-end-card" data-t="ui.card"></button>
+        <button id="btn-end-title" data-t="ui.title_screen"></button>
+        <button id="btn-save" class="small" data-t="ui.download_save"></button>
+      </div>
+    </div>
+  </section>
+
+</main>
+<dialog id="dlg"><div id="dlg-body"></div><form method="dialog"><button class="small" data-t="ui.close"></button></form></dialog>
+<script type="module" src="js/install.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
