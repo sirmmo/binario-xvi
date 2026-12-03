@@ -261,7 +261,7 @@ tick = ["patience add -0.62"]
 [[status]]
 id = "vacanza"               # the tourist: on holiday, so it's fine, mostly
 hud = false
-tick = ["patience add -0.48"]
+tick = ["patience add -0.56"]
 
 [[status]]
 id = "smarrito"              # the tourist: which way was it again?
@@ -271,7 +271,7 @@ stumble = 0.12
 [[status]]
 id = "squattrinato"          # the student: broke, and it shows
 hud = false
-tick = ["patience add -0.62"]
+tick = ["patience add -0.7"]
 
 [[status]]
 id = "in_call"               # the manager: a call that never ends
@@ -287,7 +287,7 @@ tick = ["patience add -2.5"]
 id = "nonna"                 # the nonna: steady, not fast
 hud = false
 cost_mul = 1.22
-tick = ["patience add -0.62"]
+tick = ["patience add -0.7"]
 
 [[status]]
 id = "rain"                  # outside it rains
