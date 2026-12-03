@@ -8,6 +8,7 @@ play = "Parti"
 continue = "Riprendi il viaggio"
 card = "Carta Fedeltà"
 achievements = "Traguardi"
+ach_unlocked = "Traguardo sbloccato"
 how = "Come si gioca"
 settings = "Impostazioni"
 language = "Lingua"
@@ -597,3 +598,59 @@ over = "Il viaggio è finito."
 no-path = "Non sai come arrivarci."
 "refused.biglietteria" = "La macchinetta vuole un codice di prenotazione."
 "refused.people_mover" = "Ci vuole un biglietto."
+
+# The achievements in Italian (achievements.json keeps the English the platforms were given).
+[ach.PRESO]
+title = "Preso!"
+desc = "Sali sul tuo primo treno."
+[ach.CARROZZA_8]
+title = "Carrozza 8"
+desc = "Sali in fondo: l'ultima carrozza del treno."
+[ach.RISTRETTO_LEGGENDARIO]
+title = "Ristretto leggendario"
+desc = "Bevi il ristretto leggendario."
+[ach.MAI_A_SINISTRA]
+title = "Mai a sinistra"
+desc = "Fai spostare tre persone ferme a sinistra sulla scala mobile, in un solo viaggio."
+[ach.SCIOPERO]
+title = "Sopravvissuto allo sciopero"
+desc = "Sopravvivi a uno sciopero e sali sul treno sostitutivo."
+[ach.SANTO_PAZIENZA]
+title = "Santo della pazienza"
+desc = "Sali su un treno in ritardo di un'ora o più."
+[ach.CAMBIO_BINARIO]
+title = "Cambio binario"
+desc = "Sali dopo un cambio di binario sull'altra banchina."
+[ach.COMPOSIZIONE_INVERTITA]
+title = "Composizione invertita"
+desc = "Sali su un treno arrivato in composizione invertita."
+[ach.CLASSE_PENDOLARE]
+title = "Pendolare"
+desc = "Sali su un treno da pendolare."
+[ach.CLASSE_TURISTA]
+title = "Turista"
+desc = "Sali su un treno da turista."
+[ach.CLASSE_STUDENTE]
+title = "Fuorisede"
+desc = "Sali su un treno da studente fuorisede."
+[ach.CLASSE_MANAGER]
+title = "Manager"
+desc = "Sali su un treno da manager in call."
+[ach.CLASSE_NONNA]
+title = "Nonna"
+desc = "Sali su un treno da nonna."
+[ach.TAXI]
+title = "Taxi!"
+desc = "Perdi la pazienza e torna a casa in taxi."
+[ach.VOLO]
+title = "Volo low cost"
+desc = "Prendi la navetta per l'aeroporto, invece del treno."
+[ach.ASCENSORE]
+title = "Funziona"
+desc = "Prendi l'ascensore sempre fuori servizio."
+[ach.KISS_AND_RIDE]
+title = "Kiss & Ride"
+desc = "Trova la strada che scende dal Kiss & Ride."
+[ach.PICCIONE]
+title = "Il panino del piccione"
+desc = "Fatti rubare il panino alla mortadella da un piccione."

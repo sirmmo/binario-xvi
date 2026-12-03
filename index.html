@@ -17,7 +17,8 @@
 <script>
   // Before js/main.js: on Wavedash the library waits for the game's Wavedash.init() to read stats.
   window.OpenAchievements && OpenAchievements.start({ manifest: 'achievements.json', wasm: 'vendor/openachievements/openachievements.wasm',
-    listTitle: 'Traguardi', toastPosition: 'top-right' });
+    listTitle: 'Traguardi', unlockedText: 'Traguardo sbloccato', toastPosition: 'top-right',
+    localize: (v) => (window.achText ? window.achText(v) : null) });
 </script>
 <link rel="stylesheet" href="style.css">
 </head>

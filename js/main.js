@@ -60,6 +60,14 @@ async function boot() {
 function applyLang() {
   t = engine.texts(settings.lang);
   document.documentElement.lang = settings.lang;
+  // The achievements in the player's language: the library's toasts and list ask for them.
+  window.achText = (v) => {
+    const k = `ach.${v.id}`;
+    const title = t(`${k}.title`); const description = t(`${k}.desc`);
+    return title === `${k}.title` ? null : { title, description };
+  };
+  const oa = window.openachievements;
+  if (oa && oa.opts) { oa.opts.unlockedText = t('ui.ach_unlocked'); oa.opts.listTitle = t('ui.achievements'); }
   for (const el of $$('[data-t]')) el.textContent = t(el.dataset.t);
   $('#btn-lang').textContent = settings.lang === 'it' ? 'English' : 'Italiano';
   $('#btn-voice').textContent = t(settings.voice ? 'ui.voice_on' : 'ui.voice_off');

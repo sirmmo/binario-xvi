@@ -16,9 +16,10 @@ board_lag_max = 270
 app_battery = 15             # below this, the phone's app goes dark
 
 # The delay: the depth of the dungeon.
+first_slip = 240             # the first delay, for certain: four minutes after you arrive (the premise)
 slip_every = 360             # how often the delay may grow (seconds) ...
 slip_jitter = 150
-slip_chance = 0.45           # ... with this chance while the delay is under 20 minutes
+slip_chance = 0.15           # ... with this chance while the delay is under 20 minutes (after the first, certain one)
 slip_fade = 0.006            # the chance falls by this for every minute of delay already
 slip_until = 11              # no more slips once the train is this many minutes away
 max_delay = 75

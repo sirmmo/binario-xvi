@@ -91,7 +91,8 @@ test('a train coming in brings the board up to date', async () => {
 
 function toDoors(e, st) {
   const s = st.board.services[st.board.mine];
-  while (!['open'].includes(s.phase) && !st.end) e.act(st, { t: 'wait' });
+  // Waiting it out: the test keeps the player's patience up, so a long delay doesn't send them home.
+  while (!['open'].includes(s.phase) && !st.end) { st.p.stats.patience = 100; e.act(st, { t: 'wait' }); }
   const l = levelIndex(st, 'binari');
   const L = st.levels[l];
   const doors = [];
@@ -386,6 +387,7 @@ test('caffeine: faster, then the crash', async () => {
   const st = e.newRun({ seed: 'crash' });
   galleria(e, st); clearActors(st);
   st.p.items.caffe = 2;
+  st.board.services[st.board.mine].delay += 60; // the train far off, so the wait outlasts the coffee
   e.act(st, { t: 'use', item: 'caffe' }); e.act(st, { t: 'use', item: 'caffe' });
   assert.ok(st.p.status.caffeinated !== undefined);
   let crashed = false;

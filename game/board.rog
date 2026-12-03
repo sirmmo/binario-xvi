@@ -8,6 +8,14 @@ event first-call             # the train as scheduled, a minute after you arrive
     do announce scheduled
 end
 
+# Your train is always late: the first delay comes a few minutes in, for certain.
+event first-slip
+    at $first_slip
+    if var.strike is 0
+    if service.delay is 0
+    do service delay add pick 10 15 20
+end
+
 # The delay grows: often while it is small, less often as it grows.
 event slip-early
     every $slip_every jitter $slip_jitter
