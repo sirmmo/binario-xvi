@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Binario XVI: store art</title>
+<style>
+  @font-face { font-family: 'Pixelify Sans'; src: url('../../../fonts/pixelify-sans.woff2') format('woff2'); font-weight: 400 700; }
+  html, body { margin: 0; background: #050610; overflow: hidden; }
+  canvas { display: block; image-rendering: pixelated; }
+  .logo { position: absolute; left: 0; right: 0; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; line-height: 1; letter-spacing: .02em; color: #ece8da;
+    text-shadow: 0 .06em 0 #000, 0 0 .4em rgba(255,200,42,.35); }
+  .logo .num { display: inline-block; color: #ffc82a; background: #1f3f9a; border: .06em solid #ece8da; border-radius: .08em; padding: 0 .16em .05em; margin-left: .1em; box-shadow: 0 .06em 0 #000; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="logo" id="logo"><span>Binario</span><span class="num">XVI</span></div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
