@@ -1,0 +1,472 @@
+# Binario XVI: a roguelike in the high-speed station of Bologna Centrale, on the OpenRogue engine.
+# One run is one journey: from the street to the right coach of your train, deep underground,
+# before its doors close. Your train is late, and later, and later.
+#
+# The files: this one (the world's rules), params.toml (the numbers), people.toml (actions and the
+# cast), things.toml (items, loot, fixtures), classes.toml (the characters and the loyalty card's
+# perks), station/*.toml (the levels and their modules), station.gbx (GlassBox: the crowd),
+# board.rog, body.rog, people.rog, endings.rog (the events), i18n/it.toml and i18n/en.toml.
+
+id = "binario-xvi"
+name = "Binario XVI"
+version = "0.1.0"
+description = "A roguelike in a station's high-speed platforms, where the delay is the depth of the dungeon."
+languages = ["it", "en"]
+default_language = "it"
+start_level = "strada"
+quit = "resa"
+include = ["people.toml", "things.toml", "classes.toml", "station/strada.toml", "station/sottopasso.toml",
+  "station/kissride.toml", "station/galleria.toml", "station/scale.toml", "station/binari.toml", "station/marconi.toml"]
+scripts = ["station.gbx", "board.rog", "body.rog", "people.rog", "endings.rog"]
+
+[time]
+turn = $turn
+gb_every = $glassbox_every
+clock = [$clock_from, $clock_to]
+sight = 9
+luggage_stairs = $luggage_stairs
+crowd_map = "Crowd"
+crowd_cost = $crowd_cost
+
+[meta]
+per_minute = 0.25            # loyalty points for every minute spent in the station
+slots = 2                    # perks the card can hold at once
+key = "binario-xvi:carta-fedelta"
+
+# ---------------------------------------------------------------------------------------------
+# The player's stats. Patience is the hit points.
+
+[[stat]]
+id = "patience"
+max = 100
+start = 70
+color = "#ffd84a"
+
+[[stat]]
+id = "battery"
+max = 100
+start = 60
+drift = $battery_drift
+color = "#5ad17a"
+
+[[stat]]
+id = "hunger"
+max = 100
+start = 30
+drift = $hunger_drift
+bad = true
+color = "#e0893a"
+
+[[stat]]
+id = "bladder"
+max = 100
+start = 20
+drift = $bladder_drift
+bad = true
+color = "#5aa0ff"
+
+[[stat]]
+id = "caffeine"
+max = 100
+start = 10
+drift = $caffeine_drift
+color = "#b07a4a"
+
+[[stat]]
+id = "laptop"                # only the manager carries one
+max = 0
+start = 0
+color = "#9a7aff"
+
+# ---------------------------------------------------------------------------------------------
+# Tiles. Sprites are names in the game's atlas (art/atlas.json).
+
+[[tile]]
+id = "wall"
+walk = false
+see = false
+sprite = "wall"
+autotile = "wall"
+
+[[tile]]
+id = "wall_glass"            # glass partitions: seen through, not walked
+walk = false
+sprite = "glass"
+
+[[tile]]
+id = "floor"
+sprite = "floor_hall"
+
+[[tile]]
+id = "floor_old"             # the historic station's stone
+sprite = "floor_old"
+
+[[tile]]
+id = "floor_street"
+sprite = "paving"
+
+[[tile]]
+id = "road"
+sprite = "asphalt"
+tags = ["nospawn"]
+
+[[tile]]
+id = "floor_under"           # the underpass
+sprite = "floor_under"
+
+[[tile]]
+id = "floor_av"              # the high-speed hall's light stone
+sprite = "floor_av"
+
+[[tile]]
+id = "floor_platform"
+sprite = "floor_platform"
+
+[[tile]]
+id = "edge"                  # the yellow line: stand behind it
+sprite = "platform_edge"
+
+[[tile]]
+id = "track"
+walk = false
+sprite = "track"
+
+[[tile]]
+id = "train_door"            # where a coach's door stops: open only while your train's doors are
+sprite = "track"
+walk_if = "phase open|closing and tile.platform is service.platform and not service.cancelled is 1"
+
+[[tile]]
+id = "carpet"                # the Sala Club: nobody bothers you here
+sprite = "carpet"
+tags = ["safe"]
+
+[[tile]]
+id = "club_door"
+sprite = "club_door"
+walk_if = "has pass_club"
+tags = ["safe"]
+
+[[tile]]
+id = "service_door"          # a door only commuters know is never locked
+sprite = "service_door"
+walk_if = "perk scorciatoie"
+tags = ["noactor"]
+
+[[tile]]
+id = "lift_door"             # the lift that is always out of service
+sprite = "lift_door"
+walk_if = "var.lift is 1"
+tags = ["noactor"]
+
+[[tile]]
+id = "tapis_e"               # moving walkways: they carry you, faster if you walk too
+sprite = "tapis_e"
+conveyor = [1, 0]
+tags = ["nospawn"]
+
+[[tile]]
+id = "tapis_w"
+sprite = "tapis_w"
+conveyor = [-1, 0]
+tags = ["nospawn"]
+
+[[tile]]
+id = "esc_down"              # escalators, drawn going down the screen
+sprite = "esc_down"
+conveyor = [0, 1]
+tags = ["stairs", "escalator", "nospawn"]
+
+[[tile]]
+id = "esc_down_r"            # the right lane: people stand on it, so you stand too
+sprite = "esc_down_r"
+conveyor = [0, 1]
+cost = 2.4
+tags = ["stairs", "escalator", "nospawn"]
+
+[[tile]]
+id = "esc_up"
+sprite = "esc_up"
+conveyor = [0, -1]
+tags = ["stairs", "escalator", "nospawn"]
+
+[[tile]]
+id = "stairs"
+sprite = "stairs"
+cost = 1.3
+tags = ["stairs", "nospawn"]
+
+[[tile]]
+id = "stairs_closed"         # stairs up to a surface platform, closed for works
+walk = false
+sprite = "stairs_closed"
+
+[[tile]]
+id = "down"                  # a way down (or up) to another level
+sprite = "way_down"
+tags = ["nospawn"]
+
+[[tile]]
+id = "up"
+sprite = "way_up"
+tags = ["nospawn"]
+
+[[tile]]
+id = "ramp"                  # the Kiss & Ride's ramp
+sprite = "ramp"
+tags = ["nospawn"]
+
+[[tile]]
+id = "gate"                  # the people mover's ticket gates
+sprite = "gate"
+walk = false
+
+# ---------------------------------------------------------------------------------------------
+# GlassBox maps on the station's places (station.gbx): the crowd, and crumbs for the pigeons.
+
+[[map]]
+id = "Crowd"
+decay = 0.12
+diffuse = 0.25
+max = 12
+
+[[map]]
+id = "Crumbs"
+decay = 0.08
+diffuse = 0.1
+max = 8
+
+# ---------------------------------------------------------------------------------------------
+# The board, the player's train and the others on the board.
+
+[board]
+lag = [$board_lag_min, $board_lag_max]
+others = 6
+# The phone's app knows the true delay at once (not the platform: that, only the board).
+app = { stat = "battery", min = $app_battery, unless = ["status captive"], also = ["status informed"], reveals = ["delay", "cancelled"] }
+
+[service]
+lead = [$lead_min, $lead_max]
+coaches = $coaches
+initial_delay = [0, 0]
+
+# Phases of a train, in seconds from its departure (scheduled plus delay).
+[[phase]]
+id = "approach"              # "in arrivo": the board stops lying
+from = -330
+board = "sync"
+
+[[phase]]
+id = "arriving"              # the train glides in
+from = -210
+
+[[phase]]
+id = "open"                  # doors open
+from = -120
+
+[[phase]]
+id = "closing"               # the beeps
+from = -30
+
+[[phase]]
+id = "departed"
+from = 0
+
+# Destinations: fictional trains, real cities. The high-speed platforms: 16 and 17 share an island
+# (mostly northbound), 18 and 19 the other (mostly southbound).
+[[destination]]
+id = "venezia"
+name = "Venezia S. Lucia"
+weight = 7
+platforms = [16, 17]
+train = "Saetta Rossa"
+numbers = [9401, 9499]
+via = ["Ferrara", "Padova", "Venezia Mestre"]
+
+[[destination]]
+id = "milano"
+name = "Milano Centrale"
+weight = 3
+platforms = [16, 17]
+train = "Saetta Rossa"
+numbers = [9501, 9599]
+via = ["Reggio Emilia AV", "Milano Rogoredo"]
+
+[[destination]]
+id = "torino"
+name = "Torino Porta Nuova"
+weight = 1
+platforms = [16, 17]
+train = "Saetta Argento"
+numbers = [9601, 9649]
+via = ["Milano Centrale", "Torino Porta Susa"]
+
+[[destination]]
+id = "roma"
+name = "Roma Termini"
+weight = 3
+platforms = [18, 19]
+train = "Saetta Rossa"
+numbers = [9301, 9399]
+via = ["Firenze S. M. Novella", "Roma Tiburtina"]
+
+[[destination]]
+id = "napoli"
+name = "Napoli Centrale"
+weight = 2
+platforms = [18, 19]
+train = "Freccia del Sud"
+numbers = [9201, 9299]
+via = ["Firenze S. M. Novella", "Roma Termini"]
+
+[[destination]]
+id = "firenze"
+name = "Firenze S. M. Novella"
+weight = 1
+platforms = [18, 19]
+train = "Saetta Argento"
+numbers = [9701, 9749]
+via = []
+
+# ---------------------------------------------------------------------------------------------
+# Endings.
+
+[[ending]]
+id = "boarded"               # on the train, in your coach
+win = true
+points = 60
+
+[[ending]]
+id = "boarded_strike"        # on the replacement train, after a strike
+win = true
+points = 90
+
+[[ending]]
+id = "taxi"                  # patience at 0: a taxi home
+points = 12
+
+[[ending]]
+id = "missed"                # the train left while you were elsewhere
+points = 15
+
+[[ending]]
+id = "resa"                  # you gave up, with dignity
+points = 8
+
+[[ending]]
+id = "aeroporto"             # the people mover to the airport, and a flight instead
+points = 40
+
+# ---------------------------------------------------------------------------------------------
+# The default legend for every module (each level and module adds its own).
+
+[legend]
+"#" = { tile = "wall" }
+"." = { tile = "floor" }
+"+" = { connector = true }
+" " = { }
+"%" = { tile = "wall_glass" }
+
+# ---------------------------------------------------------------------------------------------
+# The bot of the simulator: rules in order, the first that holds and can act gives the command.
+
+[[bot]]
+id = "board"
+if = "phase open|closing and known.stop atLeast 1"
+go = "tile train_door where tile.platform is service.platform and tile.coach is known.stop"
+
+[[bot]]
+id = "board-guess"
+if = "phase open|closing and known.stop less 1"
+go = "tile train_door where tile.platform is service.platform"
+
+[[bot]]
+id = "patience-food"
+if = "patience less 30 and caffeine less 45"
+use = ["ristretto", "tortellini", "panino", "crescentina", "brioche", "cappuccino", "caffe", "acqua"]
+
+[[bot]]
+id = "patience-food-no-coffee"
+if = "patience less 30"
+use = ["tortellini", "panino", "crescentina", "brioche", "acqua"]
+
+[[bot]]
+id = "toilet"
+if = "bladder atLeast 75 and money atLeast 100 and service.minutes_left greater 9"
+go = "fixture bagno"
+interact = true
+
+[[bot]]
+id = "eat"
+if = "hunger atLeast 65"
+use = ["panino", "crescentina", "tortellini", "brioche"]
+
+[[bot]]
+id = "coffee"
+if = "caffeine less 30 and patience less 60"
+use = ["caffe", "cappuccino"]
+
+[[bot]]
+id = "buy-food"
+if = "hunger atLeast 55 and kind.food is 0 and money atLeast 250 and service.minutes_left greater 12"
+go = "fixture bar|forno"
+buy = ["panino", "crescentina", "brioche"]
+
+[[bot]]
+id = "buy-coffee"
+if = "patience less 50 and kind.coffee is 0 and money atLeast 130 and service.minutes_left greater 12"
+go = "fixture bar"
+buy = ["caffe"]
+
+[[bot]]
+id = "ticket"
+if = "item.prenotazione atLeast 1 and item.biglietto is 0"
+go = "fixture biglietteria"
+interact = true
+
+[[bot]]
+id = "charge"
+if = "battery less 20 and service.minutes_left greater 14"
+go = "fixture presa"
+interact = true
+
+[[bot]]
+id = "read-stop"
+if = "known.stop less 1 and service.minutes_left less 30"
+go = "fixture carrozze where tile.platform is known.platform"
+interact = true
+
+[[bot]]
+id = "go-stop"
+if = "known.stop atLeast 1 and service.minutes_left less 11"
+go = "tile edge where tile.platform is known.platform and tile.coach is known.stop"
+wait = true
+
+[[bot]]
+id = "rest-platform"
+if = "known.stop atLeast 1 and service.minutes_left less 30 and patience less 80"
+go = "fixture panchina where tile.coach is known.stop and tile.platform is known.platform"
+wait = true
+
+[[bot]]
+id = "go-platform"
+if = "service.minutes_left less 30"
+go = "tile edge where tile.platform is known.platform"
+wait = true
+
+[[bot]]
+id = "rest-island"
+if = "service.minutes_left less 30 and patience less 60"
+go = "fixture panchina where tile.platform is known.platform"
+wait = true
+
+[[bot]]
+id = "rest"
+if = "patience less 50 and service.minutes_left atLeast 30"
+go = "fixture panchina|divano"
+wait = true
+
+[[bot]]
+id = "loiter"
+go = "tile edge where tile.platform is known.platform"
+wait = true

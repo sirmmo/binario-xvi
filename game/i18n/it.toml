@@ -1,0 +1,598 @@
+# Binario XVI: i testi in italiano. Le chiavi sono le stesse di en.toml. Gli annunci sono sempre in
+# italiano (questa tabella); in inglese il sottotitolo viene da en.toml.
+
+[ui]
+title = "Binario XVI"
+subtitle = "Si avvisano i signori passeggeri che il treno alta velocità per Venezia S. Lucia ha 25 minuti di ritardo"
+play = "Parti"
+continue = "Riprendi il viaggio"
+card = "Carta Fedeltà"
+achievements = "Traguardi"
+how = "Come si gioca"
+settings = "Impostazioni"
+language = "Lingua"
+voice = "Voce dell'annunciatore"
+voice_on = "Voce: sì"
+voice_off = "Voce: no"
+sound_on = "Suoni: sì"
+sound_off = "Suoni: no"
+choose_class = "Chi sei, oggi?"
+locked = "Si sblocca con {points} punti"
+start = "Entra in stazione"
+back = "Indietro"
+close = "Chiudi"
+board_title = "PARTENZE"
+board_time = "ORA"
+board_train = "TRENO"
+board_dest = "DESTINAZIONE"
+board_delay = "RIT."
+board_platform = "BIN."
+board_info = "NOTE"
+on_time = "IN ORARIO"
+rising = "RITARDO IN AUMENTO"
+cancelled = "CANCELLATO"
+arriving = "IN ARRIVO"
+boarding = "PARTENZA"
+departed = "PARTITO"
+reversed = "COMP. INVERTITA"
+replacement = "SOSTITUTIVO"
+your_train = "Il tuo treno"
+coach = "Carrozza {coach}"
+coach_where = "La tua carrozza ferma al settore {stop}"
+coach_unknown = "Dove ferma la carrozza? Leggi un cartello «posizione carrozze» al binario."
+app = "App"
+app_dead = "App: batteria scarica"
+app_captive = "App: accetta i termini del Wi-Fi…"
+app_delay = "Ritardo reale: {delay}′ · bin. {platform}"
+minutes_left = "Partenza tra {m} min"
+patience = "Pazienza"
+money = "Spicci"
+luggage = "Bagagli {kg} kg"
+inventory = "Borsa"
+empty_bag = "La borsa è vuota. Tranne gli scontrini."
+use = "Usa"
+buy = "Compra"
+shop = "Al banco"
+nothing_to_buy = "Non c'è niente da comprare qui."
+pick = "Raccogli"
+wait = "Aspetta"
+interact = "Usa qui"
+actions = "Mosse"
+headphones = "Cuffie"
+phone = "Telefono"
+quit = "Torna a casa"
+quit_confirm = "Lasciar perdere e prendere un taxi? Con dignità."
+yes = "Sì"
+no = "No"
+log = "Diario"
+here = "Qui"
+level = "Livello"
+depth = "{depth} m"
+new_run = "Un altro viaggio"
+title_screen = "Al titolo"
+points = "{points} punti fedeltà"
+total_points = "Punti: {points} (in tutto {total})"
+runs = "Viaggi: {runs} · Arrivati: {wins}"
+perks = "Vantaggi"
+perk_buy = "Prendi ({cost} punti)"
+perk_on = "Attivo"
+perk_off = "Riponi"
+perk_slots = "Puoi tenerne attivi {slots}."
+unlocked = "Sbloccato: {name}!"
+seed = "Seme"
+share = "Codice del viaggio"
+download_save = "Scarica il viaggio"
+load_save = "Carica un viaggio"
+replay_ok = "Viaggio ricaricato: impronta {fp}"
+install = "Installa l'app"
+end_win = "Sei a bordo"
+end_lose = "Niente da fare"
+waited = "Hai aspettato {m} minuti, con {delay} minuti di ritardo."
+journey = "{train} {number} delle {time} per {dest}"
+tap_hint = "Tocca una casella per andarci, o un vicino per una mossa."
+keys_hint = "Frecce/WASD (o hjklyubn) per muoversi, spazio per aspettare, E per usare, G per raccogliere, P/D/S/O/I le mosse, H le cuffie, B il tabellone."
+announce_missed = "♪ (hai le cuffie: l'annuncio ti è sfuggito)"
+fingerprint = "Impronta"
+credits = "Riconoscimenti"
+parody = "Una parodia affettuosa. Nessun legame con alcuna azienda ferroviaria."
+sector = "Settore"
+
+[how]
+text = '''
+Hai un biglietto per un treno ad alta velocità. Il treno è in ritardo. Poi un po' di più. Poi ancora.
+
+Arriva dalla piazza al binario giusto (16-19, ventitré metri sotto i tuoi piedi), alla posizione giusta della tua carrozza, quando le porte si aprono, e sali prima che si chiudano.
+
+Il tabellone mente e si aggiorna in ritardo. L'app sul telefono sa il ritardo vero prima, se hai batteria. I cartelli «posizione carrozze» sui binari dicono dove ferma la tua carrozza: spesso in fondo.
+
+La pazienza è la vita: finisce, e prendi un taxi. Il treno parte senza di te: hai perso. Mangia, bevi un caffè (attento al crollo), trova un bagno (un euro: tieni le monete), siediti su una panchina libera, carica il telefono all'unica presa che funziona.
+
+Nessuno si fa male: alla gente si chiede «Permesso!», si lancia un'occhiataccia, si sospira, si schiva, si chiedono informazioni, o si mettono le cuffie.
+'''
+
+[level.strada]
+name = "Piazza e stazione storica"
+[level.sottopasso]
+name = "Sottopassaggio"
+[level.kissride]
+name = "Kiss & Ride"
+[level.galleria]
+name = "Galleria AV"
+[level.scale]
+name = "Scale mobili"
+[level.binari]
+name = "Binari 16-19"
+[level.marconi]
+name = "Verso il people mover"
+
+[stat.patience]
+name = "Pazienza"
+[stat.battery]
+name = "Batteria"
+[stat.hunger]
+name = "Fame"
+[stat.bladder]
+name = "Vescica"
+[stat.caffeine]
+name = "Caffeina"
+[stat.laptop]
+name = "Portatile"
+
+[class.pendolare]
+name = "Il pendolare"
+desc = "Conosce ogni scorciatoia e ogni porta di servizio. Ha l'abbonamento, le cuffiette e la pazienza di chi fa questa strada due volte al giorno: poca."
+[class.turista]
+name = "La turista"
+desc = "Un trolley enorme, tanta pazienza, una prenotazione da stampare. Si perde: la stazione è grande e i cartelli sono tanti."
+[class.studente]
+name = "Lo studente fuori sede"
+desc = "Quaranta centesimi, il telefono al 24%, una scatola di tortellini della mamma. Sa farsi offrire un caffè."
+[class.manager]
+name = "Il manager in call"
+desc = "Ha la Sala Club e soldi da spendere, ma è in call da stamattina: il portatile si scarica e senza presa è finita."
+[class.nonna]
+name = "La nonna"
+desc = "Tante borse, le crescentine per il viaggio, e conosce tutti: il controllore, la barista, il cugino del barista."
+
+[perk.scorciatoie]
+name = "Scorciatoie"
+desc = "Le porte di servizio si aprono."
+[perk.conosce_stazione]
+name = "La stazione a memoria"
+desc = "Ogni livello già noto, pianta compresa."
+[perk.conosce_tutti]
+name = "Conosce tutti"
+desc = "Chiedere funziona benissimo."
+[perk.scrocco]
+name = "Scrocco"
+desc = "Chiedendo, a volte arriva un caffè."
+[perk.caffe_sospeso]
+name = "Caffè sospeso"
+desc = "Un caffè pagato che ti aspetta."
+[perk.powerbank_borsa]
+name = "Power bank in borsa"
+desc = "Parti con un power bank."
+[perk.monetine]
+name = "Monetine"
+desc = "Due euro in più, in monete: il bagno è salvo."
+[perk.calma_zen]
+name = "Respiro profondo"
+desc = "Dieci di pazienza in più alla partenza."
+[perk.pranzo_al_sacco]
+name = "Pranzo al sacco"
+desc = "Un panino con la mortadella, da casa."
+[perk.app_premium]
+name = "App premium"
+desc = "Il ritardo vero, per i primi dieci minuti, anche senza batteria."
+
+[action.permesso]
+name = "Permesso!"
+desc = "Il classico. Anche quello che succede quando urti qualcuno."
+[action.schiva]
+name = "Schiva"
+desc = "Sguscia oltre, e via dalla presa di chiunque. Peggio con tanti bagagli."
+[action.sospiro]
+name = "Sospiro"
+desc = "Lungo, udibile. Fa bene a te, e qualcuno si sente in colpa."
+[action.occhiataccia]
+name = "Occhiataccia"
+desc = "Lo sguardo. Funziona coi piccioni e con chi parla in vivavoce."
+[action.chiedi]
+name = "Chiedi informazioni"
+desc = "Gentilmente. Il controllore sa dove ferma la tua carrozza."
+
+[actor.turista]
+name = "turisti col trolley"
+desc = "Guardano in su, i cartelli. Il trolley guarda le tue caviglie."
+[actor.gita]
+name = "gita scolastica"
+desc = "Dodicenni, tanti, uno sciame. Da qualche parte, una prof esausta."
+[actor.piccione]
+name = "piccione"
+desc = "Sa dove sono i panini."
+[actor.sinistra]
+name = "quello fermo a sinistra"
+desc = "Sulla scala mobile, a sinistra, fermo. Perché."
+[actor.vivavoce]
+name = "chi telefona in vivavoce"
+desc = "Il matrimonio del cugino, i dettagli. Tutti."
+[actor.borsa]
+name = "borsa sull'unico posto libero"
+desc = "La panchina è libera. Tranne quel posto. Che ha una borsa."
+[actor.dialogatore]
+name = "dialogatore col clipboard"
+desc = "«Hai un minuto per i panda?» Non è mai un minuto."
+[actor.spicci]
+name = "chi chiede da cambiare"
+desc = "«Scusi, ha da cambiare cinque euro? È per il parcheggio.»"
+[actor.macchinetta]
+name = "biglietteria automatica guasta"
+desc = "SELEZIONARE LINGUA. SELEZIONARE LINGUA. SELEZIONARE LINGUA."
+[actor.wifi]
+name = "Wi-Fi GRATUITO"
+desc = "Accetta i termini, i cookie, la newsletter, l'anima."
+[actor.coda]
+name = "fila al bar"
+desc = "Un caffè, due cornetti, un ginseng piccolo in tazza grande."
+[actor.controllore]
+name = "controllore"
+desc = "Ha visto tutto. Se chiedi con garbo, sa dove ferma la tua carrozza."
+
+[item.caffe]
+name = "caffè"
+desc = "Al banco, in quindici secondi. Pazienza +5, caffeina +35. Non esagerare."
+[item.cappuccino]
+name = "cappuccino"
+desc = "Dopo le undici il barista alza un sopracciglio. Pazienza +9."
+[item.ristretto]
+name = "ristretto leggendario"
+desc = "Tre sorsi di chiarezza. Pazienza +35, e per un quarto d'ora sei più veloce di tutti."
+[item.brioche]
+name = "brioche"
+desc = "All'albicocca, un po' schiacciata. Fame −20."
+[item.acqua]
+name = "acqua"
+desc = "Naturale. La vescica ringrazia meno di te."
+[item.panino]
+name = "panino con la mortadella"
+desc = "Il pane, la mortadella, nient'altro. Fame −45, pazienza +12."
+[item.crescentina]
+name = "crescentina"
+desc = "Con crudo e squacquerone. Fame −35, pazienza +10."
+[item.tortellini]
+name = "tortellini in scatola"
+desc = "In brodo, ancora caldi, chissà come. Fame −60, pazienza +22."
+[item.powerbank]
+name = "power bank"
+desc = "Batteria +45. Anche al portatile."
+[item.auricolari]
+name = "auricolari"
+desc = "Un po' di musica, un po' di pace. Ma gli annunci non li senti."
+[item.cuffie_nc]
+name = "cuffie antirumore"
+desc = "Il mondo tace. Nemmeno la gita scolastica arriva."
+[item.ombrello]
+name = "ombrello"
+desc = "Fuori piove. Dentro, aprirlo porta sfortuna, ma i piccioni stanno alla larga."
+[item.moneta]
+name = "moneta da un euro"
+desc = "Il prezzo del bagno."
+[item.monete]
+name = "manciata di spicci"
+desc = "Due euro e sessanta, in monete di tutti i tagli."
+[item.biglietto]
+name = "biglietto"
+desc = "Posto assegnato, carrozza e tutto."
+[item.abbonamento]
+name = "abbonamento"
+desc = "Busta di plastica, angoli consumati."
+[item.prenotazione]
+name = "codice di prenotazione"
+desc = "Da stampare a una biglietteria automatica. Una che funzioni."
+[item.pass_club]
+name = "pass Sala Club"
+desc = "Divani, caffè gratis, una presa. Nessuno ti segue."
+[item.notifica]
+name = "notifica dell'app"
+desc = "«Ritardo reale.» Per dieci minuti sai tutto."
+[item.cartina]
+name = "cartina"
+desc = "Della stazione. Al contrario."
+
+[fixture.tabellone]
+name = "tabellone delle partenze"
+[fixture.carrozze]
+name = "posizione carrozze"
+[fixture.biglietteria]
+name = "biglietteria automatica"
+[fixture.bar]
+name = "bar"
+[fixture.forno]
+name = "forno"
+[fixture.edicola]
+name = "edicola"
+[fixture.distributore]
+name = "distributore"
+[fixture.bagno]
+name = "bagno (1 €)"
+[fixture.presa]
+name = "presa che funziona"
+[fixture.presa_rotta]
+name = "presa"
+[fixture.panchina]
+name = "panchina"
+[fixture.divano]
+name = "divano della Sala Club"
+[fixture.macchina_caffe]
+name = "macchina del caffè"
+[fixture.info]
+name = "informazioni"
+[fixture.taxi]
+name = "taxi"
+[fixture.pulsante_ascensore]
+name = "ascensore"
+[fixture.people_mover]
+name = "people mover per l'aeroporto"
+[fixture.cestino]
+name = "cestino"
+[fixture.pianta]
+name = "pianta"
+[fixture.orologio]
+name = "orologio"
+[fixture.colonna]
+name = "colonna"
+[fixture.lampione]
+name = "lampione"
+[fixture.faro]
+name = "luce"
+
+[tile.ramp]
+name = "rampa del Kiss & Ride"
+[tile.service_door]
+name = "porta di servizio"
+[tile.lift_door]
+name = "ascensore (FUORI SERVIZIO)"
+[tile.club_door]
+name = "Sala Club"
+[tile.tapis_e]
+name = "tapis roulant"
+[tile.tapis_w]
+name = "tapis roulant"
+[tile.esc_down]
+name = "scala mobile (si cammina)"
+[tile.esc_down_r]
+name = "scala mobile (si sta fermi)"
+[tile.esc_up]
+name = "scala mobile in salita"
+[tile.down]
+name = "si scende"
+[tile.up]
+name = "si sale"
+[tile.edge]
+name = "linea gialla"
+[tile.stairs_closed]
+name = "scale per i binari (chiuse per lavori)"
+
+[status.crowded]
+name = "folla"
+[status.jittery]
+name = "agitato"
+[status.cuffie]
+name = "auricolari"
+[status.cuffie_nc]
+name = "cuffie antirumore"
+[status.captive]
+name = "Wi-Fi"
+[status.informed]
+name = "ritardo vero"
+[status.caffeinated]
+name = "carico"
+[status.crash]
+name = "crollo"
+[status.illuminato]
+name = "illuminato"
+[status.hungry]
+name = "fame"
+[status.bursting]
+name = "scappa"
+[status.emergency]
+name = "SCAPPA"
+[status.offline]
+name = "offline"
+[status.rain]
+name = "pioggia"
+[status.ombrello_aperto]
+name = "ombrello"
+[status.sciopero]
+name = "sciopero"
+
+[ending.boarded]
+title = "A bordo"
+text = "Le porte si chiudono alle tue spalle. Il posto 8D è occupato da una borsa. Ma questa è un'altra storia."
+[ending.boarded_strike]
+title = "Sopravvissuto allo sciopero"
+text = "Il treno sostitutivo, alla fine, è partito. E tu sopra, con dignità e un po' di stanchezza."
+[ending.taxi]
+title = "Taxi"
+text = "Basta. Esci in piazza, alzi la mano. «Dove andiamo?» «A casa.»"
+[ending.missed]
+title = "Perso"
+text = "Le porte si chiudono. Il treno parte. Tu sei altrove. Il prossimo è tra un'ora, in ritardo di venti minuti."
+[ending.resa]
+title = "Con dignità"
+text = "Ci sono giorni in cui il treno non si prende. Torni a casa a testa alta."
+[ending.aeroporto]
+title = "Volo"
+text = "Sette minuti di people mover, un volo low cost, e sei a destinazione prima del treno. Nessuno dovrà saperlo."
+
+[announce]
+scheduled = "Il treno {train} {number} delle ore {time} per {dest} partirà dal binario {platform}."
+delay = "Si avvisano i signori passeggeri che il treno {train} {number} delle ore {time} per {dest} è in ritardo di {delay} minuti. Ci scusiamo per il disagio."
+rising = "Si avvisano i signori passeggeri che il treno {train} {number} delle ore {time} per {dest} viaggia con un ritardo in aumento. Ci scusiamo per il disagio."
+platform = "Si avvisano i signori passeggeri che il treno {train} {number} delle ore {time} per {dest}, anziché dal binario {old_platform}, partirà dal binario {platform}. Ci scusiamo per il disagio."
+reversed = "Si avvisano i signori passeggeri che il treno {train} {number} delle ore {time} per {dest} arriverà con composizione invertita. Ci scusiamo per il disagio."
+approach = "Il treno {train} {number} delle ore {time} per {dest} è in arrivo al binario {platform}. Attenzione! Allontanarsi dalla linea gialla."
+strike = "Si avvisano i signori passeggeri che, a causa di uno sciopero del personale, il treno {train} {number} delle ore {time} per {dest} è stato cancellato. Ci scusiamo per il disagio."
+replacement = "Si avvisano i signori passeggeri che il treno {train} {number}, sostitutivo per {dest}, partirà alle ore {time} dal binario {platform}."
+
+[log]
+got = "Hai preso: {item}."
+here = "Qui c'è: {item}."
+bought = "Comprato: {item} ({price})."
+dropped = "Lascia cadere: {item}."
+blocked = "C'è qualcuno."
+bump_any = "Non si passa."
+corner = "Troppo stretto per tagliare l'angolo."
+calm_any = "Ti ha già fatto passare."
+held_any = "Non ti lascia andare."
+engage_any = "Ti ferma."
+yield_any = "Si sposta."
+immune_any = "Nessun effetto."
+hit_any = "Funziona."
+miss_any = "Niente."
+use_any = "Fatto."
+on_any = "Fatto."
+off_any = "Fatto."
+earbuds = "Gli auricolari si mettono con il tasto Cuffie."
+headphones = "Le cuffie si mettono con il tasto Cuffie."
+umbrella = "Apri l'ombrello al chiuso. Una signora si fa il segno della croce."
+printed = "La macchina stampa il biglietto. Al terzo tentativo."
+socket_dead = "Questa presa non funziona. Come le altre. Tranne una."
+lift = ["L'ascensore è FUORI SERVIZIO.", "Premi il pulsante. Niente. FUORI SERVIZIO.", "Un cartello: «Guasto. Ci scusiamo per il disagio.»"]
+lift_ride = "L'ascensore scende. Senza un rumore. Nessuno ci crederà."
+lift_works = "Ding. Le porte si aprono. L'ascensore… funziona?"
+captive = "Il Wi-Fi gratuito ti ha preso: l'app mostra solo «Accetta i termini»."
+crash = "La caffeina se ne va. Tu quasi."
+doors_open = "Le porte si aprono!"
+doors_closing = "Bip bip bip: le porte si chiudono!"
+school_trip = "Arriva una gita scolastica."
+ticket_ok = "Il controllore guarda il biglietto, annuisce, se ne va."
+fine = "Niente biglietto: cinquanta euro di multa, e uno sguardo."
+ask_inspector = "«Carrozza {coach}? Settore giusto, guardi il cartello… anzi, gliela dico io.»"
+ask_tourist = "Chiedi a un turista. Ti chiede la strada per Venezia."
+ask_queue = "«Chi è l'ultimo?» Ti fanno passare."
+ask_bag = "«È libero?» «Ah, sì, scusi.»"
+nonna_greets = ["«Ciao Gianni! Come sta la mamma?»", "«Ma tu sei il nipote della Bruna!»", "«Signora, che piacere!»"]
+scrocco = "Dopo due chiacchiere, ti offrono qualcosa."
+pigeon_panino = "Un piccione si è preso il panino. Lo guarda come se fosse sempre stato suo."
+wrong_coach = "Il capotreno: «Carrozza {coach}? Non è questa. In fondo, signore.»"
+
+[log.yield]
+turista = "Il turista si sposta col trolley, lentamente."
+gita = "La gita schizza via verso il prossimo distributore."
+piccione = "Il piccione vola via, offeso."
+sinistra = "Si sposta a destra. Sbuffando."
+vivavoce = "Abbassa la voce. Il cugino sentirà lo stesso."
+borsa = "La proprietaria riprende la borsa. Il posto è libero!"
+dialogatore = "«Ok, sarà per un'altra volta!» Sorride a qualcun altro."
+spicci = "«Grazie lo stesso!»"
+macchinetta = "La macchinetta si arrende e stampa un biglietto."
+coda = "Ti fanno passare."
+controllore = "Il controllore annuisce."
+
+[log.engage]
+dialogatore = "«Ciao! Hai un minuto per i panda?»"
+spicci = "«Scusi, ha da cambiare cinque euro?»"
+controllore = "«Biglietto, prego.»"
+
+[log.held]
+dialogatore = "Il dialogatore ti sorride e non ti lascia andare."
+spicci = "«Anche due monete da due, va bene lo stesso.»"
+controllore = "Il controllore controlla."
+
+[log.steal]
+piccione = "Un piccione ti ruba {item}!"
+
+[log.immune]
+turista = "Il turista non nota l'occhiataccia: guarda il soffitto."
+gita = "Dodici dodicenni non notano niente."
+piccione = "Il piccione ti fissa, impassibile."
+dialogatore = "Sorriso professionale. Clipboard in mano."
+controllore = "«Prego?»"
+wifi = "Il Wi-Fi non ha sentimenti."
+macchinetta = "SELEZIONARE LINGUA."
+borsa = "Una borsa non si sposta per un «permesso»."
+
+[log.level]
+strada = "Piazza delle Medaglie d'Oro. Il tuo treno è da qualche parte, sotto."
+sottopasso = "Il sottopassaggio. Tapis roulant, piastrelle, eco."
+kissride = "Il Kiss & Ride, sette metri sotto. Taxi, auto, silenzio."
+galleria = "La galleria dell'alta velocità, quindici metri sotto."
+scale = "Le scale mobili. Si sta a destra, si cammina a sinistra."
+binari = "I binari 16-19, ventitré metri sotto la piazza."
+marconi = "Il passaggio per il people mover. «Aeroporto, 7 minuti.»"
+
+[log.use]
+caffe = "Il caffè. Ristretto, quasi."
+cappuccino = "Il cappuccino. Il barista non dice niente. Con la faccia sì."
+ristretto = "Il ristretto leggendario. Vedi tutto chiaramente: anche il ritardo."
+brioche = "La brioche, all'albicocca."
+acqua = "Bevi. Il resto lo sai."
+panino = "Il panino con la mortadella. La pace."
+crescentina = "La crescentina, con lo squacquerone che cola."
+tortellini = "I tortellini. Sei a casa, un po'."
+powerbank = "Il power bank ronza."
+notifica = "«Ritardo reale»: l'app sa tutto, per dieci minuti."
+cartina = "Guardi la cartina. La giri. La rigiri."
+ombrello = "Apri l'ombrello."
+pulsante_ascensore = "Premi il pulsante."
+bagno = "Un euro ben speso."
+presa = "Ti attacchi all'unica presa che funziona."
+panchina = "Ti siedi."
+divano = "Il divano della Sala Club. Ah."
+macchina_caffe = "Un caffè della Sala Club, gratis."
+info = "«Il treno? Guardi il tabellone.» Però ti dicono il ritardo vero."
+tabellone = "Leggi il tabellone."
+carrozze = "Il cartello «posizione carrozze»."
+biglietteria = "La biglietteria automatica."
+
+[log.act]
+sospiro = "Un sospiro lungo, sonoro."
+
+[log.on]
+cuffie = "Auricolari dentro. Il mondo si allontana un po'."
+cuffie_nc = "Cuffie antirumore. Silenzio."
+[log.off]
+cuffie = "Auricolari fuori. Il mondo torna."
+cuffie_nc = "Cuffie via. Il mondo torna, forte."
+
+[log.hit]
+permesso = "«Permesso!»"
+schiva = "Schivi."
+sospiro = "Sospiri. Si sente in colpa."
+occhiataccia = "Occhiataccia."
+chiedi = "Chiedi, gentilmente."
+
+[log.miss]
+permesso = "«Permesso!» Niente."
+schiva = "Non riesci a passare."
+sospiro = "Sospiri. Nessuno se ne accorge."
+occhiataccia = "L'occhiataccia rimbalza."
+chiedi = "Non ti sente."
+
+[log.bump]
+wall = "Un muro."
+track = "I binari. Meglio di no."
+train_door = "Le porte sono chiuse."
+gate = "I tornelli vogliono un biglietto."
+lift_door = "FUORI SERVIZIO."
+club_door = "Sala Club: solo con il pass."
+service_door = "Una porta di servizio. Chiusa, sembra."
+stairs_closed = "Chiuse per lavori."
+wall_glass = "Vetro."
+bar = "Il bancone del bar."
+
+[why]
+bad = "Non si può."
+cannot = "Adesso non si può."
+no-target = "Nessuno vicino."
+no-item = "Non ce l'hai."
+no-fixture = "Qui non c'è niente da usare."
+used-up = "Finito."
+no-money = "Non hai abbastanza spicci."
+not-sold = "Qui non lo vendono."
+nothing = "Non c'è niente da raccogliere."
+over = "Il viaggio è finito."
+no-path = "Non sai come arrivarci."
+"refused.biglietteria" = "La macchinetta vuole un codice di prenotazione."
+"refused.people_mover" = "Ci vuole un biglietto."

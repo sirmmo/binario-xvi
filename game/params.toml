@@ -1,0 +1,42 @@
+# Binario XVI's numbers, used as $name in game.toml, the included files and the scripts. The
+# simulator (`node vendor/openrogue/tools/simulate.mjs game --set name=value`) overrides them.
+
+# Time. One ordinary action is ten seconds of station time.
+turn = 10
+glassbox_every = 60          # seconds between GlassBox ticks (the crowd, the crumbs)
+clock_from = 1000            # the run starts between 16:40 ...
+clock_to = 1290              # ... and 21:30 (minutes after midnight)
+
+# The player's train.
+lead_min = 1560              # seconds between arriving and the scheduled departure: 26 ...
+lead_max = 2100              # ... to 35 minutes
+coaches = 8
+board_lag_min = 90           # a change reaches the board (and the announcer) this long after it happens
+board_lag_max = 270
+app_battery = 15             # below this, the phone's app goes dark
+
+# The delay: the depth of the dungeon.
+slip_every = 360             # how often the delay may grow (seconds) ...
+slip_jitter = 150
+slip_chance = 0.45           # ... with this chance while the delay is under 20 minutes
+slip_fade = 0.006            # the chance falls by this for every minute of delay already
+slip_until = 11              # no more slips once the train is this many minutes away
+max_delay = 75
+platform_change = 0.3       # chance that a slip also moves the train to another platform
+late_change = 0.25           # chance that the platform changes as the train comes in
+reversal = 0.16              # chance that the train comes in reversed composition
+strike_chance = 0.035        # a strike: rare
+strike_wait_min = 22         # minutes until the replacement train
+strike_wait_max = 40
+
+# Patience, the hit points.
+slip_patience = 9            # each delay announced
+change_patience = 3          # each platform change announced
+crowd_cost = 0.05            # moving through a crowd costs this much more per unit of the Crowd map
+
+# The body.
+hunger_drift = 0.55          # per minute
+bladder_drift = 0.45
+caffeine_drift = -1.3
+battery_drift = -0.5
+luggage_stairs = 0.04        # each kilo of luggage makes stairs and escalators this much slower

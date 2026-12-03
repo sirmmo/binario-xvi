@@ -1,0 +1,36 @@
+# How a journey ends.
+
+event boarded                # through your coach's door, before it closes
+    on enter.train_door
+    if tile.coach is service.stop
+    if var.strike isNot 2
+    do tally boarded
+    do end boarded
+end
+
+event boarded-strike         # the replacement, after a strike
+    on enter.train_door
+    if tile.coach is service.stop
+    if var.strike is 2
+    do tally boarded
+    do end boarded_strike
+end
+
+event wrong-coach            # "Carrozza 3? La sua è la 8, in fondo."
+    on enter.train_door
+    if tile.coach isNot service.stop
+    do push
+    do patience add -2
+    do message wrong_coach
+    do tally wrong_coach
+end
+
+event taxi                   # patience gone: a taxi home
+    if patience atMost 0
+    do end taxi
+end
+
+event missed                 # the doors closed and the train left without you
+    on phase.departed
+    do end missed
+end

@@ -1,0 +1,13 @@
+{
+  "name": "binario-xvi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node vendor/openrogue/tools/check.mjs game",
+    "simulate": "node vendor/openrogue/tools/simulate.mjs game",
+    "atlas": "node tools/build-atlas.mjs && node tools/build-icons.mjs"
+  }
+}

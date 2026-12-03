@@ -1,0 +1,14 @@
+{
+  "name": "openrogue",
+  "version": "0.1.0",
+  "description": "An engine for browser roguelikes played against a clock: modules and levels, flow fields, social combat, timed world events, seeded replays. Configured with TOML, GlassBox rules and event scripts; balanced with a simulator.",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "repository": "github:sirmmo/openrogue",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node tools/check.mjs examples/cellar",
+    "simulate": "node tools/simulate.mjs"
+  }
+}

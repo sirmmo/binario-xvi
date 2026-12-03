@@ -1,0 +1,52 @@
+# Level -19 m: the mezzanine over the platforms. From the hall two escalators come down here; four
+# banks of escalators go on down, two to each island: 16-17 and 18-19, at its west and east ends.
+# Each bank has a fast lane on the left (walk down it, if nobody stands there), a slow lane on the
+# right (stand, and be carried), and an escalator up. This level is drawn whole (tools/levels.py).
+
+[[level]]
+id = "scale"
+depth = -19
+width = 68
+height = 16
+place = [{ module = "mezzanino", at = [1, 0] }]
+ambient = 0.85
+spawn = { turista = 1, vivavoce = 1 }
+legend = { "." = { tile = "floor_av" } }
+
+[[module]]
+id = "mezzanino"
+levels = ["scale"]
+unique = true
+units = ["mezzanino"]
+map = '''
+##################################################################
+#......^.................................................&.......#
+#..f..............f............B.f..............f...........f....#
+#....1..........2............................1..........2........#
+####LR#U#######LR#U#########################LR#U#######LR#U#######
+####LR#U#######LR#U#########################LR#U#######LR#U#######
+####SR#U#######SR#U#########################SR#U#######SR#U#######
+####LR#U#######LR#U#########################LR#U#######LR#U#######
+####LR#U#######LR#U#########################LR#U#######LR#U#######
+####LR#U#######LR#U#########################LR#U#######LR#U#######
+####LR#U#######LR#U#########################LR#U#######LR#U#######
+####LR#U#######LR#U#########################LR#U#######LR#U#######
+####..a.#######..b.#########################..c.#######..d.#######
+##################################################################
+##################################################################
+'''
+[module.legend]
+"^" = { tile = "up", link = "scale-1" }
+"&" = { tile = "up", link = "scale-2" }
+"f" = { tile = "floor_av", fixture = "faro" }
+"B" = { tile = "floor_av", fixture = "tabellone" }
+"L" = { tile = "esc_down" }
+"R" = { tile = "esc_down_r" }
+"U" = { tile = "esc_up" }
+"S" = { tile = "esc_down", actor = "sinistra", chance = 0.6 }
+"1" = { tile = "floor_av", data = { sign = "16-17" } }
+"2" = { tile = "floor_av", data = { sign = "18-19" } }
+"a" = { tile = "down", link = "A1", data = { sign = "16-17", end = "ovest" } }
+"b" = { tile = "down", link = "B1", data = { sign = "18-19", end = "ovest" } }
+"c" = { tile = "down", link = "A2", data = { sign = "16-17", end = "est" } }
+"d" = { tile = "down", link = "B2", data = { sign = "18-19", end = "est" } }

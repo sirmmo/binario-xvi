@@ -1,0 +1,153 @@
+# People: who turns up as time goes by, and what asking for information gets you.
+
+event tourists
+    every 260 jitter 120
+    if map.Crowd atLeast 1.5
+    chance 0.55
+    do spawn turista 1 far
+end
+
+# The later the train, the fuller the station.
+event surge
+    every 300 jitter 120
+    if service.delay atLeast 20
+    if not at kissride|marconi
+    chance 0.6
+    do spawn turista 1 far
+    do spawn vivavoce 1 far
+end
+
+event surge-deep
+    every 420 jitter 180
+    if service.delay atLeast 40
+    if not at kissride|marconi
+    chance 0.6
+    do spawn dialogatore 1 far
+    do spawn spicci 1 far
+end
+
+event school-trip            # more delay, more chance a school trip shows up
+    every 840 jitter 420
+    if service.delay atLeast 15
+    if not at kissride|marconi
+    chance 0.4
+    do spawn gita 1 near
+    do message school_trip
+end
+
+event fundraiser
+    every 700 jitter 300
+    if at galleria
+    chance 0.45
+    do spawn dialogatore 1 far
+end
+
+event change-please
+    every 800 jitter 300
+    if not at kissride
+    chance 0.4
+    do spawn spicci 1 far
+end
+
+event speakerphone
+    every 900 jitter 300
+    chance 0.4
+    do spawn vivavoce 1 far
+end
+
+event queue-bar
+    every 100 jitter 80
+    if at strada|galleria
+    chance 0.7
+    do spawn coda 1 at bar
+end
+
+event pigeons
+    every 300 jitter 120
+    if at strada
+    if map.Crumbs atLeast 0.5
+    chance 0.6
+    do spawn piccione 2 near
+end
+
+event inspector
+    every 600 jitter 300
+    if at binari|galleria
+    if near.controllore is 0
+    chance 0.35
+    do spawn controllore 1 far
+end
+
+# The inspector checks your ticket.
+event ticket-ok
+    on engage.controllore
+    if has ticket
+    do message ticket_ok
+end
+
+event ticket-fine
+    on engage.controllore
+    if not has ticket
+    do money add -5000
+    do patience add -12
+    do message fine
+    do tally fined
+end
+
+# Asking for information.
+event ask-inspector
+    on act.chiedi
+    if actor controllore
+    do reveal stop
+    do status informed 420
+    do message ask_inspector
+end
+
+event ask-tourist
+    on act.chiedi
+    if actor turista
+    do patience add -1
+    do message ask_tourist
+end
+
+event ask-queue
+    on act.chiedi
+    if actor coda
+    do message ask_queue
+end
+
+event ask-bag
+    on act.chiedi
+    if actor borsa
+    do message ask_bag
+end
+
+event knows-everyone
+    on act.chiedi
+    if perk conosce_tutti
+    if not actor macchinetta|wifi
+    chance 0.5
+    do patience add 1
+    do message nonna_greets
+end
+
+event scrocco
+    on act.chiedi
+    if perk scrocco
+    if not actor macchinetta|wifi|controllore
+    chance 0.35
+    do give loot scrocco
+    do message scrocco
+end
+
+event left-cleared
+    on yield.sinistra
+    do tally left_cleared
+end
+
+event pigeon-steals
+    on turn
+    if tally.stolen.panino greater 0
+    once
+    do message pigeon_panino
+end

@@ -1,0 +1,194 @@
+# Level 0: the street (Piazza delle Medaglie d'Oro) and the historic station: the main hall with
+# the board and the ticket machines, the bar at platform 1, platform 1 itself, the toilets. Stairs
+# lead down into the underpass; a ramp off the taxi lane leads down to the Kiss & Ride.
+
+[[level]]
+id = "strada"
+depth = 0
+width = 64
+height = 40
+modules = [8, 11]
+required = ["atrio", "bar1", "binario1", "bagni_strada"]
+place = [{ module = "piazza", at = [19, 29] }]
+ambient = 0.95
+loot = "pavimento"
+items = [2, 4]
+spawn = { turista = 2, piccione = 2, vivavoce = 1, dialogatore = 1 }
+legend = { "." = { tile = "floor_old" }, "," = { tile = "floor_street" } }
+
+[[module]]
+id = "piazza"                # the forecourt: the taxi rank, the lane, the pigeons; you arrive here
+levels = ["strada"]
+unique = true
+units = ["piazza"]
+map = '''
+#######+#######+#########
+#,,,,,,,,,,,,,,,,,,,,,,L#
+#,L,,,p,,,,,,,,,,p,,,,,,#
+#,,,,,,,,,,,@,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,,,,,,#
+#=======================#
+#=====================T=#
+#K======================#
+#=======================#
+#,,,,,,,,,,,,,,,,,,,,,,,#
+#########################
+'''
+[module.legend]
+"," = { tile = "floor_street" }
+"=" = { tile = "road" }
+"@" = { tile = "floor_street", start = true }
+"L" = { tile = "floor_street", fixture = "lampione" }
+"T" = { tile = "road", fixture = "taxi" }
+"p" = { tile = "floor_street", actor = "piccione", chance = 0.7 }
+"K" = { tile = "ramp", link = "kiss" }
+
+[[module]]
+id = "atrio"                 # the main hall: the board, the machines, the information desk
+levels = ["strada"]
+unique = true
+units = ["atrio"]
+map = '''
+#######+########+#####
+#B...........B.......#
+#....................#
+#.MM..m....i.....bbb.#
++....................+
+#........o...........#
+#v...................#
+#######+########+#####
+'''
+[module.legend]
+"B" = { tile = "floor_old", fixture = "tabellone" }
+"M" = { tile = "floor_old", fixture = "biglietteria" }
+"m" = { tile = "floor_old", actor = "macchinetta" }
+"i" = { tile = "floor_old", fixture = "info" }
+"b" = { tile = "floor_old", fixture = "panchina" }
+"o" = { tile = "floor_old", fixture = "pianta" }
+"v" = { tile = "down", link = "sotto-atrio" }
+
+[[module]]
+id = "bar1"                  # the bar at platform 1, where the pigeons wait for crumbs
+levels = ["strada"]
+unique = true
+units = ["bar"]
+map = '''
+#########+###
+#CCCCCCC....#
+#qqqq.......#
+#...........+
+#..p....c...#
++...........#
+######+######
+'''
+[module.legend]
+"C" = { tile = "floor_old", fixture = "bar" }
+"q" = { tile = "floor_old", actor = "coda", chance = 0.75 }
+"p" = { tile = "floor_old", actor = "piccione", chance = 0.8 }
+"c" = { tile = "floor_old", fixture = "cestino" }
+
+[[module]]
+id = "binario1"              # platform 1: the old one, along the building, with stairs down
+levels = ["strada"]
+unique = true
+units = ["binario"]
+map = '''
+############################
+#tttttttttttttttttttttttttt#
+#tttttttttttttttttttttttttt#
+#eeeeeeeeeeeeeeeeeeeeeeeeee#
+#....b.......v........b....#
+#..p.....?..........c......#
+####+#########+#########+###
+'''
+[module.legend]
+"t" = { tile = "track" }
+"e" = { tile = "edge" }
+"b" = { tile = "floor_old", fixture = "panchina" }
+"v" = { tile = "down", link = "sotto-b1" }
+"p" = { tile = "floor_old", actor = "piccione", chance = 0.6 }
+"c" = { tile = "floor_old", fixture = "cestino" }
+"?" = { tile = "floor_old", loot = "pavimento", chance = 0.6 }
+
+[[module]]
+id = "bagni_strada"          # the toilets: one euro, the turnstile takes coins only
+levels = ["strada"]
+unique = true
+map = '''
+####+####
+#.......#
+#.W...W.#
++.......+
+#..o....#
+#########
+'''
+[module.legend]
+"W" = { tile = "floor_old", fixture = "bagno" }
+"o" = { tile = "floor_old", fixture = "pianta" }
+
+[[module]]
+id = "attesa"                # a waiting room: benches, a vending machine, a dead socket
+levels = ["strada"]
+weight = 2
+max = 2
+map = '''
+####+#####
+#b.b.b..D#
+#........+
++..?.....#
+#b.b.b..x#
+####+#####
+'''
+[module.legend]
+"b" = { tile = "floor_old", fixture = "panchina" }
+"D" = { tile = "floor_old", fixture = "distributore" }
+"x" = { tile = "floor_old", fixture = "presa_rotta" }
+"?" = { tile = "floor_old", loot = "pavimento", chance = 0.4 }
+
+[[module]]
+id = "portico"               # the arcade outside, pillars and a pigeon or two
+levels = ["strada"]
+weight = 3
+map = '''
+######+#######
+#,,,,,,,,,,,,#
+#,O,,,O,,,O,,#
++,,,,,,,,,,,,+
+#,,p,,,,,,,,,#
+######+#######
+'''
+[module.legend]
+"," = { tile = "floor_street" }
+"O" = { tile = "floor_street", fixture = "colonna" }
+"p" = { tile = "floor_street", actor = "piccione", chance = 0.5 }
+
+[[module]]
+id = "corridoio_strada"      # a corridor of the old building
+levels = ["strada"]
+weight = 3
+map = '''
+###+####+###
++..........+
+#....o.....#
+###+####+###
+'''
+[module.legend]
+"o" = { tile = "floor_old", fixture = "pianta" }
+
+[[module]]
+id = "atrio_ovest"           # the west hall, with a second board and a cloud of free Wi-Fi
+levels = ["strada"]
+weight = 2
+max = 1
+map = '''
+#####+######
+#B.........#
++..........+
+#....w.....#
+#..b.b.b...#
+#####+######
+'''
+[module.legend]
+"B" = { tile = "floor_old", fixture = "tabellone" }
+"w" = { tile = "floor_old", actor = "wifi", chance = 0.7 }
+"b" = { tile = "floor_old", fixture = "panchina" }

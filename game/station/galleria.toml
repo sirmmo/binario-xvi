@@ -1,0 +1,240 @@
+# Level -15 m: the high-speed hall ("galleria AV"), a long bright concourse of shops over the
+# platforms: a bar, a bakery, a newsagent, the toilets, the Sala Club, benches, boards, the one
+# socket that works; escalators down to the mezzanine at two points.
+
+[[level]]
+id = "galleria"
+depth = -15
+width = 78
+height = 34
+modules = [11, 14]
+required = ["presa_av", "bar_av", "forno_av", "edicola_av", "bagni_av", "sala_club", "discesa_1", "discesa_2"]
+place = [{ module = "arrivo_av", at = [32, 1] }]
+ambient = 1.0
+loot = "pavimento"
+items = [2, 4]
+spawn = { turista = 3, vivavoce = 1, dialogatore = 1, spicci = 1, controllore = 1, gita = 1 }
+legend = { "." = { tile = "floor_av" } }
+
+[[module]]
+id = "arrivo_av"             # where the escalators from the underpass, the Kiss & Ride stairs and the lift come in
+levels = ["galleria"]
+unique = true
+units = ["galleria"]
+map = '''
+################
+#..^.....k...l.#
+#..............#
+#B.....o......B#
++..............+
+#######+########
+'''
+[module.legend]
+"^" = { tile = "up", link = "av-1" }
+"k" = { tile = "up", link = "kiss-av" }
+"l" = { tile = "up", link = "lift" }
+"B" = { tile = "floor_av", fixture = "tabellone" }
+"o" = { tile = "floor_av", fixture = "orologio" }
+
+[[module]]
+id = "presa_av"              # a row of sockets: one works
+levels = ["galleria"]
+unique = true
+map = '''
+###+###
+#xP.xx#
++.....+
+#.b.b.#
+###+###
+'''
+[module.legend]
+"x" = { tile = "floor_av", fixture = "presa_rotta" }
+"P" = { tile = "floor_av", fixture = "presa" }
+"b" = { tile = "floor_av", fixture = "panchina" }
+
+[[module]]
+id = "bar_av"                # the hall's bar, its queue, its stools
+levels = ["galleria"]
+unique = true
+units = ["bar"]
+map = '''
+########+##
+#CCCCCC...#
+#qqqqq....+
++.........#
+#..c......#
+#####+#####
+'''
+[module.legend]
+"C" = { tile = "floor_av", fixture = "bar" }
+"q" = { tile = "floor_av", actor = "coda", chance = 0.7 }
+"c" = { tile = "floor_av", fixture = "cestino" }
+
+[[module]]
+id = "forno_av"              # the bakery: crescentine, tortellini to take away
+levels = ["galleria"]
+unique = true
+units = ["shop"]
+map = '''
+#####+##
+#FFFF..#
++......+
+#...q..#
+###+####
+'''
+[module.legend]
+"F" = { tile = "floor_av", fixture = "forno" }
+"q" = { tile = "floor_av", actor = "coda", chance = 0.5 }
+
+[[module]]
+id = "edicola_av"
+levels = ["galleria"]
+unique = true
+units = ["shop"]
+map = '''
+####+##
+#EEE..#
++.....+
+#.o...#
+###+###
+'''
+[module.legend]
+"E" = { tile = "floor_av", fixture = "edicola" }
+"o" = { tile = "floor_av", fixture = "pianta" }
+
+[[module]]
+id = "bagni_av"
+levels = ["galleria"]
+unique = true
+map = '''
+###+###
+#W...W#
++.....+
+#######
+'''
+[module.legend]
+"W" = { tile = "floor_av", fixture = "bagno" }
+
+[[module]]
+id = "sala_club"             # the Sala Club: carpet, sofas, free coffee, a socket; nobody follows you in
+levels = ["galleria"]
+unique = true
+map = '''
+####D####
+#,,,,,,,#
+#d,,,,,d#
+#,,P,M,,#
+#d,,,,,d#
+#########
+'''
+[module.legend]
+"D" = { tile = "club_door", connector = true }
+"," = { tile = "carpet" }
+"d" = { tile = "carpet", fixture = "divano" }
+"P" = { tile = "carpet", fixture = "presa" }
+"M" = { tile = "carpet", fixture = "macchina_caffe" }
+
+[[module]]
+id = "discesa_1"             # escalators down to the mezzanine (west)
+levels = ["galleria"]
+unique = true
+map = '''
+###+###
+#.....#
++..v..+
+#.....#
+#######
+'''
+[module.legend]
+"v" = { tile = "down", link = "scale-1" }
+
+[[module]]
+id = "discesa_2"             # escalators down to the mezzanine (east)
+levels = ["galleria"]
+unique = true
+map = '''
+###+###
++.....#
+#..v..+
+#..B..#
+#######
+'''
+[module.legend]
+"v" = { tile = "down", link = "scale-2" }
+"B" = { tile = "floor_av", fixture = "tabellone" }
+
+[[module]]
+id = "panchine_av"           # benches under the departure screens
+levels = ["galleria"]
+weight = 3
+max = 3
+map = '''
+####+####
+#B......#
++.b.b.b.+
+#...?...#
+####+####
+'''
+[module.legend]
+"B" = { tile = "floor_av", fixture = "tabellone" }
+"b" = { tile = "floor_av", fixture = "panchina" }
+"?" = { tile = "floor_av", loot = "pavimento", chance = 0.4 }
+
+[[module]]
+id = "borsa_av"              # the only free seat, with a bag on it
+levels = ["galleria"]
+weight = 2
+max = 2
+map = '''
+###+###
+#b.k.b#
++.....+
+###+###
+'''
+[module.legend]
+"b" = { tile = "floor_av", fixture = "panchina", actor = "borsa", chance = 0.9 }
+"k" = { tile = "floor_av", fixture = "panchina", actor = "borsa", chance = 0.4 }
+
+[[module]]
+id = "corridoio_av"
+levels = ["galleria"]
+weight = 4
+map = '''
+####+#####+####
++.............+
+#.....o.......#
+####+#####+####
+'''
+[module.legend]
+"o" = { tile = "floor_av", fixture = "pianta" }
+
+[[module]]
+id = "info_av"               # the information desk
+levels = ["galleria"]
+weight = 2
+max = 1
+map = '''
+###+###
+#.i...#
++.....+
+#.....#
+###+###
+'''
+[module.legend]
+"i" = { tile = "floor_av", fixture = "info" }
+
+[[module]]
+id = "wifi_av"
+levels = ["galleria"]
+weight = 1
+max = 1
+map = '''
+###+###
+#.....#
++..w..+
+#D....#
+###+###
+'''
+[module.legend]
+"w" = { tile = "floor_av", actor = "wifi" }
+"D" = { tile = "floor_av", fixture = "distributore" }

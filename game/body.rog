@@ -1,0 +1,99 @@
+# The body: hunger, the bladder, caffeine and its crash, the manager's laptop, the rain outside;
+# and what some classes and perks know or suffer.
+
+event hungry
+    if hunger atLeast 70
+    do status hungry 60
+end
+
+event bursting
+    if bladder atLeast 80
+    if bladder less 100
+    do status bursting 60
+end
+
+event emergency
+    if bladder atLeast 100
+    do status emergency 60
+end
+
+event crowded
+    if map.Crowd atLeast 3.5
+    if not status cuffie_nc
+    do status crowded 60
+end
+
+event jittery
+    if caffeine atLeast 75
+    if not status illuminato
+    do status jittery 60
+end
+
+event caffeinated
+    if caffeine atLeast 40
+    do status caffeinated 60
+    do var peak set 1
+end
+
+event crash
+    if var.peak is 1
+    if caffeine less 12
+    if not status illuminato
+    do var peak set 0
+    do status crash
+    do message crash
+end
+
+event laptop-dead
+    if class manager
+    if laptop atMost 0
+    do status offline 60
+end
+
+event raining
+    on start
+    chance 0.35
+    do var raining set 1
+end
+
+event rain
+    if var.raining is 1
+    if at strada
+    if not has ombrello
+    do status rain 30
+end
+
+event lost                   # the tourist forgets which way they came
+    every 150
+    if status smarrito
+    do forget 0.12
+end
+
+event knows-the-station      # the commuter knows every level by heart
+    on level
+    if perk conosce_stazione
+    do reveal level
+end
+
+event lift                   # the lift works, once in a while; the commuter suspects as much
+    on start
+    chance 0.07
+    do var lift set 1
+end
+
+event lift-button
+    on use.pulsante_ascensore
+    if var.lift is 1
+    do message lift_works
+end
+
+event captive
+    if status.captive greater 35
+    do message captive
+end
+
+event lift-ride              # in the lift that works
+    on enter.lift_door
+    do tally lift_ride
+    do message lift_ride
+end

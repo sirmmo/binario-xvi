@@ -1,0 +1,41 @@
+# Level -7 m (secret): the Kiss & Ride, an underground road along the whole station, for taxis and
+# cars dropping people off; dim, quiet, and with stairs straight down to the high-speed hall. Its
+# ramp opens off the taxi lane in the forecourt, where pedestrians are not supposed to go.
+
+[[level]]
+id = "kissride"
+depth = -7
+width = 52
+height = 14
+place = [{ module = "kiss", at = [1, 1] }]
+ambient = 0.45
+secret = true
+loot = "segreto"
+items = [1, 2]
+spawn = { vivavoce = 1 }
+legend = { "." = { tile = "floor_under" } }
+
+[[module]]
+id = "kiss"
+levels = ["kissride"]
+unique = true
+units = ["kiss"]
+map = '''
+##################################################
+#K.....f..........f...........f..........f.......#
+#=================================================#
+#=====T=================================T=========#
+#=================================================#
+#..O........O........O........O........O.....?...#
+#...........?......................b.........v...#
+##################################################
+'''
+[module.legend]
+"K" = { tile = "ramp", link = "kiss" }
+"=" = { tile = "road" }
+"T" = { tile = "road", fixture = "taxi" }
+"f" = { tile = "floor_under", fixture = "faro" }
+"O" = { tile = "floor_under", fixture = "colonna" }
+"b" = { tile = "floor_under", fixture = "panchina" }
+"?" = { tile = "floor_under", loot = "segreto", chance = 0.8 }
+"v" = { tile = "down", link = "kiss-av" }

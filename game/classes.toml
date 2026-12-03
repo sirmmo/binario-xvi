@@ -1,0 +1,109 @@
+# The characters, and the loyalty card's perks. Each class starts with its own stats, money,
+# luggage (kilos), items, perks and statuses; the loyalty card ("Carta Fedeltà") unlocks the others
+# as its points add up (`unlock`), and sells perks for the points.
+
+[[class]]
+id = "pendolare"             # the commuter: knows every shortcut, has no patience left
+sprite = "pendolare"
+stats = { patience = 62, battery = 70, hunger = 35, bladder = 25, caffeine = 15 }
+max = { patience = 62 }
+money = 320
+luggage = 2
+items = { auricolari = 1, abbonamento = 1 }
+perks = ["scorciatoie", "conosce_stazione"]
+statuses = ["nervi"]
+
+[[class]]
+id = "turista"               # the tourist: a big trolley, a lot of patience, and lost
+sprite = "turista_p"
+stats = { patience = 88, battery = 85, hunger = 20, bladder = 30, caffeine = 5 }
+max = { patience = 90 }
+money = 2600
+luggage = 14
+items = { prenotazione = 1, cartina = 1 }
+perks = []
+statuses = ["vacanza", "smarrito"]
+unlock = 60
+
+[[class]]
+id = "studente"              # the out-of-town student: no money, a box of mum's tortellini
+sprite = "studente"
+stats = { patience = 70, battery = 24, hunger = 60, bladder = 20, caffeine = 30 }
+max = { patience = 72 }
+money = 40
+luggage = 5
+items = { biglietto = 1, tortellini = 1 }
+perks = ["scrocco"]
+statuses = ["squattrinato"]
+unlock = 150
+
+[[class]]
+id = "manager"               # the manager on a call: needs a socket, has the Sala Club
+sprite = "manager"
+stats = { patience = 66, battery = 55, hunger = 30, bladder = 25, caffeine = 45, laptop = 55 }
+max = { patience = 68, laptop = 100 }
+money = 6000
+luggage = 4
+items = { biglietto = 1, pass_club = 1 }
+perks = []
+statuses = ["in_call"]
+unlock = 300
+
+[[class]]
+id = "nonna"                 # the nonna: many bags, knows everyone, brought food for the trip
+sprite = "nonna"
+stats = { patience = 76, battery = 18, hunger = 10, bladder = 35, caffeine = 5 }
+max = { patience = 78 }
+money = 1500
+luggage = 14
+items = { biglietto = 1, crescentina = 2, ombrello = 1 }
+perks = ["conosce_tutti"]
+statuses = ["nonna"]
+unlock = 500
+
+# Perks: the classes' own (cost 0, not on the card) and the card's.
+[[perk]]
+id = "scorciatoie"           # service doors open for you
+card = false
+
+[[perk]]
+id = "conosce_stazione"      # every level's map, known by heart
+card = false
+
+[[perk]]
+id = "conosce_tutti"         # "Ciao Gianni!": asking works wonders
+card = false
+
+[[perk]]
+id = "scrocco"               # a way with people: asking may bring a coffee
+card = false
+
+[[perk]]
+id = "caffe_sospeso"         # a paid-forward coffee waits for you
+cost = 40
+start = ["give caffe"]
+
+[[perk]]
+id = "powerbank_borsa"       # a power bank in the bag
+cost = 70
+start = ["give powerbank"]
+
+[[perk]]
+id = "monetine"              # always a coin for the toilet
+cost = 30
+start = ["money add 200"]
+
+[[perk]]
+id = "calma_zen"             # a deep breath before entering
+cost = 90
+start = ["patience add 10"]
+
+[[perk]]
+id = "pranzo_al_sacco"       # a packed lunch
+cost = 60
+start = ["give panino"]
+
+[[perk]]
+id = "app_premium"           # the premium app: true delays for the first ten minutes
+cost = 120
+start = ["status informed 600"]

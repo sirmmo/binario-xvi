@@ -1,0 +1,58 @@
+# GlassBox on the station's places (every module placed is a place; places are neighbours where
+# modules were joined, and across stairs and escalators). Each module's `units` emit into two maps:
+# the Crowd, which makes walking slower (game.toml: [time] crowd_map, crowd_cost) and draws people,
+# and Crumbs, which bars leave and pigeons follow. Maps decay and diffuse as game.toml declares.
+
+unitRule bar
+    map Crowd out 0.9
+    map Crumbs out 0.8
+end
+
+unitRule piazza
+    map Crowd out 0.4
+    map Crumbs out 0.3
+end
+
+unitRule atrio
+    map Crowd out 0.7
+end
+
+unitRule binario
+    map Crowd out 0.3
+    map Crumbs out 0.2
+end
+
+unitRule sottopasso
+    map Crowd out 0.35
+end
+
+unitRule galleria
+    map Crowd out 0.6
+end
+
+unitRule shop
+    map Crowd out 0.35
+end
+
+unitRule mezzanino
+    map Crowd out 0.25
+end
+
+unitRule binari
+    map Crowd out 0.45
+end
+
+unitRule kiss
+    map Crowd out 0.02
+end
+
+unitRule marconi
+    map Crowd out 0.1
+end
+
+# Pigeons eat what they find: the crumbs go, and the meals are counted.
+mapRule pigeons
+    map Crumbs atLeast 2
+    map Crumbs in 0.6
+    log pigeon_meals
+end

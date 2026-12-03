@@ -1,0 +1,40 @@
+# The passage to the people mover (secret): a long walkway to the automated line to the airport,
+# Bologna's "Marconi Express". Its gates take a ticket; beyond them, seven minutes to the airport,
+# and a flight to wherever your train was going. Nobody said it was cheaper.
+
+[[level]]
+id = "marconi"
+depth = -3
+width = 44
+height = 12
+place = [{ module = "marconi", at = [1, 1] }]
+ambient = 0.85
+secret = true
+spawn = { turista = 1 }
+legend = { "." = { tile = "floor_av" } }
+
+[[module]]
+id = "marconi"
+levels = ["marconi"]
+unique = true
+units = ["marconi"]
+map = '''
+##########################################
+#^............................D.....G%%%%#
+#>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>..G%%%%#
+#.................f..............?..P%%%%#
+#<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<..G%%%%#
+#......p...........?................G%%%%#
+##########################################
+'''
+[module.legend]
+"^" = { tile = "up", link = "marconi" }
+">" = { tile = "tapis_e" }
+"<" = { tile = "tapis_w" }
+"G" = { tile = "gate" }
+"P" = { tile = "floor_av", fixture = "people_mover" }
+"D" = { tile = "floor_av", fixture = "distributore" }
+"f" = { tile = "floor_av", fixture = "faro" }
+"b" = { tile = "floor_av", fixture = "panchina" }
+"p" = { tile = "floor_av", actor = "piccione", chance = 0.5 }
+"?" = { tile = "floor_av", loot = "segreto", chance = 0.7 }

@@ -1,0 +1,441 @@
+# Items, loot tables, statuses and fixtures. Prices are in cents.
+
+# Rarity, with the colours the game shows them in.
+[[rarity]]
+id = "common"
+weight = 62
+color = "#f4f4f4"
+
+[[rarity]]
+id = "magic"
+weight = 25
+color = "#5aa0ff"
+
+[[rarity]]
+id = "rare"
+weight = 10
+color = "#ffd84a"
+
+[[rarity]]
+id = "legendary"
+weight = 3
+color = "#ff9a2a"
+
+# ---------------------------------------------------------------------------------------------
+# Items
+
+[[item]]
+id = "caffe"                 # un caffè, at the counter, in fifteen seconds
+kind = "coffee"
+rarity = "common"
+price = 130
+use = ["patience add 5", "caffeine add 35", "bladder add 8"]
+
+[[item]]
+id = "cappuccino"            # after eleven in the morning, the barista will raise an eyebrow
+kind = "coffee"
+rarity = "common"
+price = 170
+use = ["patience add 9", "caffeine add 25", "hunger add -8", "bladder add 12"]
+
+[[item]]
+id = "ristretto"             # the legendary ristretto: three sips of clarity
+kind = "coffee"
+rarity = "legendary"
+price = 0
+use = ["patience add 35", "caffeine add 40", "status illuminato 900", "tally ristretto"]
+
+[[item]]
+id = "brioche"               # a cornetto, apricot, slightly flattened
+kind = "food"
+rarity = "common"
+price = 140
+use = ["hunger add -20", "patience add 6"]
+
+[[item]]
+id = "acqua"
+kind = "drink"
+rarity = "common"
+price = 120
+use = ["hunger add -3", "bladder add 12", "patience add 3"]
+
+[[item]]
+id = "panino"                # panino con la mortadella
+kind = "food"
+rarity = "magic"
+price = 450
+weight = 0.3
+use = ["hunger add -45", "patience add 12"]
+
+[[item]]
+id = "crescentina"           # crescentina (the tigella of others) with ham and squacquerone
+kind = "food"
+rarity = "magic"
+price = 400
+weight = 0.3
+use = ["hunger add -35", "patience add 10"]
+
+[[item]]
+id = "tortellini"            # tortellini in a box, in brodo, somehow still warm
+kind = "food"
+rarity = "rare"
+price = 900
+weight = 0.6
+use = ["hunger add -60", "patience add 22"]
+
+[[item]]
+id = "powerbank"
+kind = "gadget"
+rarity = "magic"
+price = 1500
+weight = 0.3
+use = ["battery add 45", "laptop add 30"]
+
+[[item]]
+id = "auricolari"            # cheap earbuds: some music, some peace
+kind = "gadget"
+rarity = "common"
+price = 900
+keep = true
+use = ["message earbuds"]
+
+[[item]]
+id = "cuffie_nc"             # noise-cancelling headphones: the world goes quiet
+kind = "gadget"
+rarity = "rare"
+price = 3900
+weight = 0.3
+keep = true
+use = ["message headphones"]
+
+[[item]]
+id = "ombrello"              # an umbrella (outside it rains; inside, the pigeons keep away)
+kind = "gadget"
+rarity = "common"
+price = 600
+weight = 0.5
+keep = true
+use = ["status ombrello_aperto 120", "patience add -1", "message umbrella"]
+
+[[item]]
+id = "moneta"                # one euro, the toilet's price
+kind = "money"
+rarity = "common"
+auto = true
+use = ["money add 100"]
+
+[[item]]
+id = "monete"                # a handful of change
+kind = "money"
+rarity = "magic"
+auto = true
+use = ["money add 260"]
+
+[[item]]
+id = "biglietto"             # a ticket
+kind = "ticket"
+rarity = "common"
+keep = true
+
+[[item]]
+id = "abbonamento"           # a season ticket, plastic sleeve, worn corners
+kind = "ticket"
+rarity = "common"
+keep = true
+
+[[item]]
+id = "prenotazione"          # a booking code, to print at a machine
+kind = "paper"
+rarity = "common"
+keep = true
+
+[[item]]
+id = "pass_club"             # a pass for the Sala Club
+kind = "pass"
+rarity = "rare"
+keep = true
+
+[[item]]
+id = "notifica"              # the app's push notification: "ritardo reale"
+kind = "gadget"
+rarity = "magic"
+use = ["status informed 600", "tally notifica"]
+
+[[item]]
+id = "cartina"               # a tourist map, upside down
+kind = "paper"
+rarity = "common"
+keep = true
+cost = 20
+use = ["reveal level"]
+
+# Loot tables: a rarity is drawn by weight, then an item of it.
+[[loot]]
+id = "pavimento"             # found on the floor, under the benches
+items = { moneta = 6, monete = 2, acqua = 2, brioche = 2, notifica = 2, powerbank = 2, ombrello = 1, pass_club = 1, cuffie_nc = 1, tortellini = 1, ristretto = 1 }
+
+[[loot]]
+id = "turisti"               # what a grateful tourist gives you
+items = { moneta = 3, brioche = 2, acqua = 2, cartina = 1, notifica = 1 }
+
+[[loot]]
+id = "segreto"               # in the station's corners nobody goes to
+items = { ristretto = 3, pass_club = 2, cuffie_nc = 2, tortellini = 3, powerbank = 2, monete = 3, notifica = 2 }
+rarity = { common = 10, magic = 40, rare = 35, legendary = 15 }
+
+[[loot]]
+id = "scrocco"               # what a student talks people into
+items = { moneta = 4, brioche = 3, acqua = 2, caffe = 2, crescentina = 1 }
+
+# ---------------------------------------------------------------------------------------------
+# Statuses
+
+[[status]]
+id = "cuffie"                # earbuds in: no speakerphones, no fundraisers; and no announcements heard
+toggle = true
+if = "has auricolari"
+tick = ["battery add -0.15", "patience add 0.1"]
+
+[[status]]
+id = "cuffie_nc"
+toggle = true
+if = "has cuffie_nc"
+tick = ["battery add -0.2", "patience add 0.25"]
+
+[[status]]
+id = "captive"               # caught by the Wi-Fi's captive portal: the app shows a login page
+seconds = 40
+
+[[status]]
+id = "informed"              # the true delay, from a notification or the info desk
+seconds = 600
+
+[[status]]
+id = "caffeinated"           # faster, sharper
+seconds = 60
+cost_mul = 0.82
+
+[[status]]
+id = "jittery"               # too much coffee: the hands shake, the bladder fills
+seconds = 60
+tick = ["patience add -1.6", "bladder add 0.5"]
+
+[[status]]
+id = "crash"                 # after the caffeine, the crash
+seconds = 480
+cost_mul = 1.2
+tick = ["patience add -0.62"]
+
+[[status]]
+id = "illuminato"            # after the legendary ristretto
+seconds = 900
+cost_mul = 0.75
+tick = ["patience add 0.3", "caffeine add 1.3"]
+
+[[status]]
+id = "hungry"
+seconds = 60
+tick = ["patience add -0.7"]
+
+[[status]]
+id = "bursting"              # need a toilet
+seconds = 60
+tick = ["patience add -0.6"]
+
+[[status]]
+id = "emergency"             # really need a toilet
+seconds = 60
+cost_mul = 1.1
+tick = ["patience add -2.4"]
+
+[[status]]
+id = "crowded"               # a crowd all around (GlassBox's Crowd map, station.gbx)
+seconds = 60
+tick = ["patience add -0.35"]
+
+[[status]]
+id = "nervi"                 # the commuter: a bad day, every day
+hud = false
+tick = ["patience add -0.62"]
+
+[[status]]
+id = "vacanza"               # the tourist: on holiday, so it's fine, mostly
+hud = false
+tick = ["patience add -0.48"]
+
+[[status]]
+id = "smarrito"              # the tourist: which way was it again?
+hud = false
+stumble = 0.12
+
+[[status]]
+id = "squattrinato"          # the student: broke, and it shows
+hud = false
+tick = ["patience add -0.62"]
+
+[[status]]
+id = "in_call"               # the manager: a call that never ends
+hud = false
+tick = ["laptop add -1.5", "patience add -0.5"]
+
+[[status]]
+id = "offline"               # the laptop is dead, and the call with it
+seconds = 60
+tick = ["patience add -2.5"]
+
+[[status]]
+id = "nonna"                 # the nonna: steady, not fast
+hud = false
+cost_mul = 1.22
+tick = ["patience add -0.62"]
+
+[[status]]
+id = "rain"                  # outside it rains
+seconds = 60
+tick = ["patience add -0.6"]
+
+[[status]]
+id = "ombrello_aperto"
+seconds = 120
+
+[[status]]
+id = "sciopero"              # a strike: the whole station sighs
+tick = ["patience add -0.25"]
+
+# ---------------------------------------------------------------------------------------------
+# Fixtures
+
+[[fixture]]
+id = "tabellone"             # the departures board
+sprite = "board"
+use = ["reveal board"]
+light = { radius = 3, color = [1.0, 0.85, 0.2] }
+
+[[fixture]]
+id = "carrozze"              # "posizione carrozze": where each coach stops
+sprite = "coach_board"
+cost = 20
+use = ["reveal stop", "tally coach_board"]
+light = { radius = 2, color = [0.6, 0.8, 1.0] }
+
+[[fixture]]
+id = "biglietteria"          # a ticket machine that works
+sprite = "ticket_machine"
+cost = 60
+if = "item.prenotazione atLeast 1"
+use = ["take prenotazione", "give biglietto", "message printed"]
+
+[[fixture]]
+id = "bar"                   # the bar's counter
+sprite = "bar"
+shop = ["caffe", "cappuccino", "brioche", "panino", "acqua"]
+light = { radius = 3, color = [1.0, 0.7, 0.4] }
+
+[[fixture]]
+id = "forno"                 # a bakery's counter in the high-speed hall
+sprite = "bakery"
+shop = ["crescentina", "tortellini", "brioche", "panino"]
+light = { radius = 3, color = [1.0, 0.75, 0.45] }
+
+[[fixture]]
+id = "edicola"               # the newsagent's, which sells everything but newspapers
+sprite = "newsstand"
+shop = ["acqua", "powerbank", "ombrello", "auricolari", "cuffie_nc"]
+light = { radius = 2, color = [0.9, 0.9, 1.0] }
+
+[[fixture]]
+id = "distributore"          # a vending machine
+sprite = "vending"
+shop = ["acqua", "brioche"]
+light = { radius = 2, color = [0.5, 0.8, 1.0] }
+
+[[fixture]]
+id = "bagno"                 # the toilets: one euro
+sprite = "toilet"
+price = 100
+cost = 60
+use = ["bladder set 0", "patience add 3", "tally toilet"]
+
+[[fixture]]
+id = "presa"                 # the one socket that works: a shrine
+sprite = "socket"
+cost = 60
+use = ["battery add 16", "laptop add 22", "tally socket"]
+light = { radius = 1, color = [0.6, 1.0, 0.6] }
+
+[[fixture]]
+id = "presa_rotta"           # the others
+sprite = "socket_dead"
+use = ["patience add -1", "message socket_dead"]
+
+[[fixture]]
+id = "panchina"              # a free bench (wait on it to rest)
+sprite = "bench"
+walk = true
+sit = true
+use = ["patience add 0.12"]
+
+[[fixture]]
+id = "divano"                # the Sala Club's sofa
+sprite = "sofa"
+walk = true
+sit = true
+safe = true
+use = ["patience add 0.45", "battery add 0.4", "laptop add 0.8"]
+
+[[fixture]]
+id = "macchina_caffe"        # the Sala Club's coffee machine: free, twice
+sprite = "coffee_machine"
+uses = 2
+cost = 20
+use = ["give caffe"]
+
+[[fixture]]
+id = "info"                  # the information desk
+sprite = "info_desk"
+cost = 90
+use = ["status informed 420", "patience add -2", "tally info"]
+
+[[fixture]]
+id = "taxi"                  # the taxi rank: give up, and go home
+sprite = "taxi"
+use = ["end resa"]
+
+[[fixture]]
+id = "pulsante_ascensore"    # the lift's button
+sprite = "lift_button"
+use = ["message lift"]
+
+[[fixture]]
+id = "people_mover"          # the people mover to the airport: a ticket and seven minutes
+sprite = "people_mover"
+price = 920
+use = ["end aeroporto"]
+
+[[fixture]]
+id = "cestino"
+sprite = "bin"
+
+[[fixture]]
+id = "pianta"
+sprite = "plant"
+
+[[fixture]]
+id = "orologio"              # the station clock (a modern one)
+sprite = "clock"
+
+[[fixture]]
+id = "colonna"
+sprite = "pillar"
+see = false
+
+[[fixture]]
+id = "lampione"
+sprite = "lamp"
+light = { radius = 4, color = [1.0, 0.85, 0.6] }
+
+[[fixture]]
+id = "faro"                  # ceiling lights in the deep levels
+sprite = "light"
+walk = true
+light = { radius = 5, color = [0.85, 0.9, 1.0] }

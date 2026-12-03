@@ -1,0 +1,197 @@
+# The player's social moves and the cast of the station. Nobody is hurt in Binario XVI: an actor's
+# `resolve` is how set they are on being in your way, and a move that works wears it down. At 0
+# they make way (`step`), leave, fly off (`flee`) or calm down (`calm`).
+
+# ---------------------------------------------------------------------------------------------
+# Moves
+
+[[action]]
+id = "permesso"              # "Permesso!": the classic. Also what bumping into someone does.
+key = "p"
+power = 5
+chance = 0.85
+tags = ["voce"]
+bump = true
+self = ["patience add -0.4"]
+bonus = [{ if = "perk conosce_tutti", mul = 2 }]
+
+[[action]]
+id = "schiva"                # dodge: slip past them, and out of anyone's grip
+key = "d"
+power = 3
+chance = 0.7
+frees = true
+passes = true
+bonus = [{ if = "luggage greater 7", chance = -0.25 }, { if = "status caffeinated", chance = 0.15 }]
+
+[[action]]
+id = "sospiro"               # a long, audible sigh: it does you good, and some feel guilty
+key = "s"
+power = 3
+chance = 0.75
+tags = ["passivo"]
+self = ["patience add 1.2"]
+
+[[action]]
+id = "occhiataccia"          # the glare
+key = "g"
+power = 7
+chance = 0.7
+tags = ["sguardo"]
+self = ["patience add 0.3"]
+bonus = [{ if = "class nonna", mul = 1.5 }]
+
+[[action]]
+id = "chiedi"                # ask for information
+key = "i"
+power = 2
+chance = 0.8
+tags = ["voce", "gentile"]
+bonus = [{ if = "perk conosce_tutti", mul = 4, chance = 0.2 }, { if = "class turista", chance = 0.1 }]
+
+# ---------------------------------------------------------------------------------------------
+# The cast
+
+[[actor]]
+id = "turista"               # tourists with trolleys, wandering, looking up at the signs
+sprite = "turista"
+resolve = 10
+speed = 15
+ai = "wander"
+weak = { permesso = 1.4, schiva = 1.6, chiedi = 0.6 }
+immune = ["sguardo"]         # they do not notice a glare: they are looking at the ceiling
+retort = ["patience add -0.5"]
+yields = "step"
+loot = "turisti"
+loot_chance = 0.12
+
+[[actor]]
+id = "gita"                  # a school trip: a swarm of twelve-year-olds and one exhausted teacher
+sprite = "gita"
+resolve = 4
+speed = 9
+ai = "swarm"
+group = { min = 6, max = 9 }
+lifetime = 200               # and off they go, to the next vending machine
+touch = ["patience add -0.12"]
+weak = { permesso = 1.2, schiva = 1.5 }
+immune = ["sguardo", "passivo"]
+yields = "leave"
+
+[[actor]]
+id = "piccione"              # pigeons: they know where the sandwiches are
+sprite = "piccione"
+resolve = 3
+speed = 7
+ai = "flock"
+blocks = false
+steals = "food"
+steal_chance = 0.22
+flees = true
+weak = { occhiataccia = 3, permesso = 1.5 }
+immune = ["gentile"]
+yields = "flee"
+
+[[actor]]
+id = "sinistra"              # the one standing on the left of the escalator
+sprite = "sinistra"
+resolve = 12
+speed = 10
+ai = "static"
+weak = { permesso = 1.5, sospiro = 1.4 }
+immune = []
+retort = ["patience add -1"]
+yields = "step"
+
+[[actor]]
+id = "vivavoce"              # on a call, on speakerphone, about a cousin's wedding
+sprite = "vivavoce"
+resolve = 8
+speed = 16
+ai = "wander"
+aura = { radius = 3, effects = ["patience add -0.35"], unless = ["status cuffie", "status cuffie_nc", "class manager"] }
+weak = { occhiataccia = 2, sospiro = 1.2 }
+yields = "calm"
+
+[[actor]]
+id = "borsa"                 # the bag on the only free seat
+sprite = "borsa"
+resolve = 6
+speed = 30
+ai = "static"
+weak = { occhiataccia = 1.5, sospiro = 2, chiedi = 2.5 }
+immune = ["permesso"]
+yields = "leave"
+
+[[actor]]
+id = "dialogatore"           # the clipboard fundraiser: "Hai un minuto per i panda?"
+sprite = "dialogatore"
+resolve = 9
+speed = 9
+ai = "approach"
+sight = 7
+holds = 60
+touch = ["patience add -1"]
+ignores = ["status cuffie", "status cuffie_nc", "class studente"]
+weak = { schiva = 2, chiedi = 0.5 }
+immune = ["sguardo"]
+yields = "leave"
+
+[[actor]]
+id = "spicci"                # "Scusi, ha da cambiare cinque euro? È per il parcheggio."
+sprite = "spicci"
+resolve = 6
+speed = 11
+ai = "approach"
+sight = 6
+holds = 30
+touch = ["patience add -0.6"]
+ignores = ["status cuffie_nc"]
+weak = { schiva = 1.8, chiedi = 1.5, sospiro = 1.3 }
+yields = "leave"
+
+[[actor]]
+id = "macchinetta"           # the broken ticket machine, in an endless loop of "SELEZIONARE LINGUA"
+sprite = "macchinetta"
+resolve = 12
+speed = 60
+ai = "static"
+weak = { permesso = 1.2, sospiro = 1.5, occhiataccia = 0.8 }
+immune = ["chiedi"]
+retort = ["patience add -1"]
+on_yield = ["give biglietto"]
+yields = "calm"
+
+[[actor]]
+id = "wifi"                  # FREE WI-FI: accept the terms, the cookies, the newsletter...
+sprite = "wifi"
+resolve = 99
+speed = 60
+ai = "static"
+blocks = false
+aura = { radius = 3, effects = ["battery add -0.3", "status captive 40"], unless = ["status informed"] }
+immune = ["permesso", "schiva", "sospiro", "occhiataccia", "chiedi"]
+yields = "calm"
+
+[[actor]]
+id = "coda"                  # the queue at the bar
+sprite = "coda"
+resolve = 5
+speed = 10
+ai = "queue"
+weak = { chiedi = 1.5, sospiro = 1.0, permesso = 0.5 }
+retort = ["patience add -1.5"]
+yields = "step"
+
+[[actor]]
+id = "controllore"           # the ticket inspector: an ally, if you ask nicely
+sprite = "controllore"
+resolve = 20
+speed = 12
+ai = "patrol"
+sight = 6
+holds = 20
+weak = { chiedi = 3 }
+immune = ["sguardo", "passivo"]
+retort = ["patience add -2"]
+yields = "calm"

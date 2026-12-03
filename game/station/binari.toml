@@ -1,0 +1,75 @@
+# Level -23 m: the high-speed platforms, two islands in one long cavern: platforms 16 and 17 share
+# the first (mostly northbound trains), 18 and 19 the second (mostly southbound). Each island is a
+# cap at either end, where the escalators from the mezzanine arrive next to a "posizione carrozze"
+# board, and one segment per coach in between (repeated by the module: `repeat`). The doors of each
+# coach stop on the track next to the yellow line; they open only while your train's doors are open
+# on your platform. Coach 1 stops at the west end; in a reversed train, at the east end.
+
+[[level]]
+id = "binari"
+depth = -23
+width = 68
+height = 22
+place = [{ module = "isole", at = [1, 0], times = $coaches }]
+ambient = 0.7
+spawn = { turista = 2, vivavoce = 1, controllore = 1, dialogatore = 1 }
+legend = { "." = { tile = "floor_platform" } }
+
+[[module]]
+id = "isole"
+levels = ["binari"]
+unique = true
+units = ["binari"]
+repeat = { cols = [9, 14], times = [$coaches, $coaches], var = "i" }
+map = '''
+########################
+#aaaaaaaaaaaaaaaaaaaaaa#
+#aaaaaaaaaAaaAaaaaaaaaa#
+#1111111111111111111111#
+#.Z.....f..k...f......Z#
+#u..........?.O.......v#
+#.Y.......K...........Y#
+#2222222222222222222222#
+#bbbbbbbbbBbbBbbbbbbbbb#
+#bbbbbbbbbbbbbbbbbbbbbb#
+########################
+#cccccccccccccccccccccc#
+#cccccccccCccCccccccccc#
+#3333333333333333333333#
+#.X.....f..j...f......X#
+#w..........?.O.......x#
+#.W.......J...........W#
+#4444444444444444444444#
+#dddddddddDddDddddddddd#
+#dddddddddddddddddddddd#
+########################
+'''
+[module.legend]
+"a" = { tile = "track", data = { platform = 16, coach = "{i}" } }
+"A" = { tile = "train_door", data = { platform = 16, coach = "{i}" } }
+"1" = { tile = "edge", data = { platform = 16, coach = "{i}" } }
+"b" = { tile = "track", data = { platform = 17, coach = "{i}" } }
+"B" = { tile = "train_door", data = { platform = 17, coach = "{i}" } }
+"2" = { tile = "edge", data = { platform = 17, coach = "{i}" } }
+"c" = { tile = "track", data = { platform = 18, coach = "{i}" } }
+"C" = { tile = "train_door", data = { platform = 18, coach = "{i}" } }
+"3" = { tile = "edge", data = { platform = 18, coach = "{i}" } }
+"d" = { tile = "track", data = { platform = 19, coach = "{i}" } }
+"D" = { tile = "train_door", data = { platform = 19, coach = "{i}" } }
+"4" = { tile = "edge", data = { platform = 19, coach = "{i}" } }
+"." = { tile = "floor_platform", data = { coach = "{i}" } }
+"Z" = { tile = "floor_platform", fixture = "carrozze", data = { platform = 16 } }
+"Y" = { tile = "floor_platform", fixture = "carrozze", data = { platform = 17 } }
+"X" = { tile = "floor_platform", fixture = "carrozze", data = { platform = 18 } }
+"W" = { tile = "floor_platform", fixture = "carrozze", data = { platform = 19 } }
+"f" = { tile = "floor_platform", fixture = "faro" }
+"k" = { tile = "floor_platform", fixture = "panchina", actor = "borsa", chance = 0.35, data = { platform = 16, coach = "{i}" } }
+"K" = { tile = "floor_platform", fixture = "panchina", actor = "borsa", chance = 0.35, data = { platform = 17, coach = "{i}" } }
+"j" = { tile = "floor_platform", fixture = "panchina", actor = "borsa", chance = 0.35, data = { platform = 18, coach = "{i}" } }
+"J" = { tile = "floor_platform", fixture = "panchina", actor = "borsa", chance = 0.35, data = { platform = 19, coach = "{i}" } }
+"O" = { tile = "floor_platform", fixture = "colonna" }
+"?" = { tile = "floor_platform", loot = "pavimento", chance = 0.15 }
+"u" = { tile = "up", link = "A1" }
+"v" = { tile = "up", link = "A2" }
+"w" = { tile = "up", link = "B1" }
+"x" = { tile = "up", link = "B2" }

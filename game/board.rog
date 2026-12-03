@@ -1,0 +1,171 @@
+# The board: your train, its delay (the depth of the dungeon), its platform, its composition, and
+# the announcer. A change happens first (the app knows it at once, if it works); the board and the
+# announcer catch up a few minutes later ([board] lag), and when the train is about to come in.
+# The delay only ever grows, by 10, 15 or 20 minutes at a time.
+
+event first-call             # the train as scheduled, a minute after you arrive
+    at 50
+    do announce scheduled
+end
+
+# The delay grows: often while it is small, less often as it grows.
+event slip-early
+    every $slip_every jitter $slip_jitter
+    if var.strike is 0
+    if service.minutes_left greater $slip_until
+    if service.delay less 20
+    chance $slip_chance
+    do service delay add pick 10 15 20
+end
+
+event slip-mid
+    every $slip_every jitter $slip_jitter
+    if var.strike is 0
+    if service.minutes_left greater $slip_until
+    if service.delay atLeast 20
+    if service.delay less 45
+    chance 0.3
+    do service delay add pick 10 15 20
+end
+
+event slip-late
+    every $slip_every jitter $slip_jitter
+    if var.strike is 0
+    if service.minutes_left greater $slip_until
+    if service.delay atLeast 45
+    if service.delay less $max_delay
+    chance 0.15
+    do service delay add pick 10 15 20
+end
+
+# A slip sometimes brings a platform change, and once in a while a reversed train.
+event platform-change
+    on board.true
+    if ctx.delay is 1
+    chance $platform_change
+    do service platform other
+end
+
+event reversal
+    on board.true
+    if ctx.delay is 1
+    once
+    chance $reversal
+    do service reverse
+end
+
+# Sometimes the announcer knows something is wrong before the board does.
+event rising
+    on board.true
+    if ctx.delay is 1
+    chance 0.3
+    do var rising set 1
+    do announce rising
+end
+
+# The board catches up: the announcements, and what they cost.
+event shown-delay
+    on board.shown
+    if ctx.delay is 1
+    do var rising set 0
+    do announce delay
+    do tally slips_heard
+end
+
+event shown-delay-patience
+    on board.shown
+    if ctx.delay is 1
+    if not status cuffie
+    if not status cuffie_nc
+    do patience add -$slip_patience
+end
+
+event shown-platform
+    on board.shown
+    if ctx.platform is 1
+    do announce platform
+    do patience add -$change_patience
+    do tally changes_heard
+end
+
+event shown-reversed
+    on board.shown
+    if ctx.reverse is 1
+    do announce reversed
+end
+
+# The classic: the platform changes as the train is coming in.
+event late-change
+    on phase.approach
+    if var.strike isNot 1
+    chance $late_change
+    do service platform other
+    do service show
+    do announce platform
+    do patience add -$change_patience
+    do tally late_change
+end
+
+# The train comes in.
+event approach
+    on phase.approach
+    do announce approach
+    do sound chime
+end
+
+event doors-open
+    on phase.open
+    do sound doors
+    do message doors_open
+end
+
+event doors-closing
+    on phase.closing
+    do sound beep
+    do message doors_closing
+end
+
+# The strike: rare. The train is cancelled; a replacement comes after a while.
+event strike
+    at 300
+    if service.minutes_left greater 14
+    chance $strike_chance
+    do var strike set 1
+    do var strike_wait set rand $strike_wait_min $strike_wait_max
+    do service cancel
+    do status sciopero -1
+    do announce strike
+    do tally strikes
+end
+
+event strike-clock
+    every 60
+    after strike
+    if var.strike is 1
+    do var strike_wait add -1
+end
+
+event strike-crowd
+    every 420
+    after strike
+    if var.strike is 1
+    do spawn gita 1 far
+end
+
+event strike-over
+    every 60
+    after strike
+    if var.strike is 1
+    if var.strike_wait atMost 0
+    do var strike set 2
+    do cure sciopero
+    do service replace 16
+    do announce replacement
+end
+
+event strike-replacement-platform
+    on board.true
+    if ctx.replace is 1
+    chance 0.5
+    do service platform other
+end

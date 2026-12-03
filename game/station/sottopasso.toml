@@ -1,0 +1,201 @@
+# Level -1: the underpass beneath platforms 1 to 15, with its moving walkways, stairs up to the
+# surface platforms, a newsagent, the lift that is always out of service, the escalators down to
+# the high-speed station, and a passage marked for the people mover to the airport.
+
+[[level]]
+id = "sottopasso"
+depth = -5
+width = 76
+height = 34
+modules = [10, 13]
+required = ["sotto_atrio", "sotto_b1", "tapis", "scale_av", "ascensore", "passaggio_marconi"]
+first = "sotto_atrio"
+ambient = 0.8
+loot = "pavimento"
+items = [2, 4]
+spawn = { turista = 2, vivavoce = 1, spicci = 1, dialogatore = 1, gita = 1 }
+legend = { "." = { tile = "floor_under" } }
+
+[[module]]
+id = "sotto_atrio"           # the foot of the stairs from the main hall
+levels = ["sottopasso"]
+unique = true
+units = ["sottopasso"]
+map = '''
+####+####
+#...^...#
++.......+
+#.......#
+####+####
+'''
+[module.legend]
+"^" = { tile = "up", link = "sotto-atrio" }
+
+[[module]]
+id = "sotto_b1"              # the foot of the stairs from platform 1
+levels = ["sottopasso"]
+unique = true
+units = ["sottopasso"]
+map = '''
+#####+#####
+#..^......#
++.........+
+#......c..#
+#####+#####
+'''
+[module.legend]
+"^" = { tile = "up", link = "sotto-b1" }
+"c" = { tile = "floor_under", fixture = "cestino" }
+
+[[module]]
+id = "tapis"                 # moving walkways, east and west, under the tracks
+levels = ["sottopasso"]
+weight = 4
+max = 3
+units = ["sottopasso"]
+map = '''
+########+########
+#...............#
+#>>>>>>>>>>>>>>>#
++...............+
+#<<<<<<<<<<<<<<<#
+#.......?.......#
+########+########
+'''
+[module.legend]
+">" = { tile = "tapis_e" }
+"<" = { tile = "tapis_w" }
+"?" = { tile = "floor_under", loot = "pavimento", chance = 0.3 }
+
+[[module]]
+id = "scale_av"              # the escalators down to the high-speed station ("AV")
+levels = ["sottopasso"]
+unique = true
+units = ["sottopasso"]
+map = '''
+#####+#####
+#.........#
++....v....+
+#.........#
+#####+#####
+'''
+[module.legend]
+"v" = { tile = "down", link = "av-1" }
+
+[[module]]
+id = "ascensore"             # the lift: "FUORI SERVIZIO", as ever
+levels = ["sottopasso"]
+unique = true
+map = '''
+###+####
+#.P...l#
++......#
+#.....##
+###+####
+'''
+[module.legend]
+"P" = { tile = "floor_under", fixture = "pulsante_ascensore" }
+"l" = { tile = "lift_door", link = "lift" }
+
+[[module]]
+id = "passaggio_marconi"     # "→ Marconi Express (Aeroporto)": a long passage to the people mover
+levels = ["sottopasso"]
+unique = true
+map = '''
+####+####
+#.......#
++.......#
+#..m....#
+####+####
+'''
+[module.legend]
+"m" = { tile = "down", link = "marconi" }
+
+[[module]]
+id = "uscita_binario"        # stairs up to one of the surface platforms (closed for works)
+levels = ["sottopasso"]
+weight = 3
+max = 4
+map = '''
+#######
+#sssss#
+#..b..#
+#..?..#
+###+###
+'''
+[module.legend]
+"s" = { tile = "stairs_closed" }
+"b" = { tile = "floor_under", fixture = "panchina" }
+"?" = { tile = "floor_under", loot = "pavimento", chance = 0.5 }
+
+[[module]]
+id = "edicola_sotto"         # a newsagent's in the underpass
+levels = ["sottopasso"]
+weight = 2
+max = 1
+map = '''
+#####+##
+#EEEE..#
++......+
+#....x.#
+###+####
+'''
+[module.legend]
+"E" = { tile = "floor_under", fixture = "edicola" }
+"x" = { tile = "floor_under", fixture = "presa_rotta" }
+
+[[module]]
+id = "corridoio_sotto"
+levels = ["sottopasso"]
+weight = 4
+map = '''
+####+####+####
++............+
+#............#
+####+####+####
+'''
+
+[[module]]
+id = "corridoio_sotto_v"
+levels = ["sottopasso"]
+weight = 2
+map = '''
+#+#
++.#
+#.#
+#.+
+#.#
+#+#
+'''
+
+[[module]]
+id = "slargo_wifi"           # a widening with a free Wi-Fi totem and a vending machine
+levels = ["sottopasso"]
+weight = 2
+max = 1
+map = '''
+###+###
+#D....#
++..w..+
+#.....#
+###+###
+'''
+[module.legend]
+"D" = { tile = "floor_under", fixture = "distributore" }
+"w" = { tile = "floor_under", actor = "wifi" }
+
+[[module]]
+id = "scorciatoia"           # a service corridor behind a door only commuters try
+levels = ["sottopasso"]
+weight = 2
+max = 1
+map = '''
+###+###
+#.....#
+S..?..S
+#.....#
+###+###
+'''
+[module.legend]
+"S" = { tile = "service_door", connector = true }
+"?" = { tile = "floor_under", loot = "segreto", chance = 0.7 }
