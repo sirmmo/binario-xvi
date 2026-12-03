@@ -132,6 +132,15 @@ export function gameHooks(getState) {
           for (const d of P.doors) px((d.x - x0) * T + 4, sideY + 1, 8, 1, '#ff4040');
         }
       }
+      // Your coach's stop, once you know it: a glow on the yellow line, under whoever stands there.
+      const svcV = view.service;
+      const knownPlatU = svcV ? (svcV.truePlatform ?? svcV.platform) : null;
+      for (const [p, P] of Object.entries(plats)) {
+        if (!(svcV && svcV.stop > 0 && Number(p) === knownPlatU)) continue;
+        const pulse = 0.35 + 0.25 * Math.sin(performance.now() / 260);
+        ctx.fillStyle = `rgba(255,214,58,${pulse.toFixed(2)})`;
+        for (const e of P.edges) if (e.coach === svcV.stop && L.seen[e.y * L.w + e.x]) ctx.fillRect(sx(e.x), sy(e.y) + 2 * s, 16 * s, 12 * s);
+      }
     },
     over(ctx, { G, view, cam, sx, sy }) {
       const L = view.level;
@@ -142,12 +151,6 @@ export function gameHooks(getState) {
         const svc = view.service;
         const knownPlat = svc ? (svc.truePlatform ?? svc.platform) : null;
         for (const [p, P] of Object.entries(plats)) {
-          // Your coach's stop, once you know it.
-          if (svc && svc.stop > 0 && Number(p) === knownPlat) {
-            const pulse = 0.35 + 0.25 * Math.sin(performance.now() / 260);
-            ctx.fillStyle = `rgba(255,214,58,${pulse.toFixed(2)})`;
-            for (const e of P.edges) if (e.coach === svc.stop && seen(e.x, e.y)) ctx.fillRect(sx(e.x), sy(e.y) + 2 * s, 16 * s, 12 * s);
-          }
           // Platform numbers, every dozen cells along the yellow line, and sector letters.
           const byX = new Map(P.edges.map((e) => [e.x, e]));
           for (const e of P.edges) {
@@ -214,7 +217,7 @@ export function gameHooks(getState) {
  * its side (doors, stripe) along the bottom, at screen position (x, y), `scale` screen pixels a
  * pixel; `open` doors; `mark` a coach to outline.
  */
-export function paintTrain(ctx, x, y, w, scale, train = 'Saetta Rossa', open = false, coaches = 8, mark = 0) {
+export function paintTrain(ctx, x, y, w, scale, train = 'Saetta Rossa', open = false, coaches = 8, mark = 0, labels = true) {
   const lv = LIVERY[train] || LIVERY['Saetta Rossa'];
   const T = 16; const H = 2 * T; const s = scale;
   const px = (a, b, c, d, col) => { ctx.fillStyle = col; ctx.fillRect(x + a * s, y + b * s, c * s, d * s); };
@@ -232,9 +235,11 @@ export function paintTrain(ctx, x, y, w, scale, train = 'Saetta Rossa', open = f
   for (let c = 0; c < coaches; c++) {
     const cx0 = Math.round(8 + c * cw); const cx1 = Math.round(8 + (c + 1) * cw);
     if (c > 0) px(cx0 - 1, 1, 2, H - 2, '#1a1c2c');
-    const label = String(c + 1); const lw = miniWidth(label, 1);
-    px(Math.round((cx0 + cx1) / 2 - lw / 2) - 1, 5, lw + 2, 7, '#1a1c2c');
-    mini(ctx, label, x + Math.round((cx0 + cx1) / 2 - lw / 2) * s, y + 6 * s, s, '#f4f4f4');
+    if (labels) {
+      const label = String(c + 1); const lw = miniWidth(label, 1);
+      px(Math.round((cx0 + cx1) / 2 - lw / 2) - 1, 5, lw + 2, 7, '#1a1c2c');
+      mini(ctx, label, x + Math.round((cx0 + cx1) / 2 - lw / 2) * s, y + 6 * s, s, '#f4f4f4');
+    }
     for (const dd of [Math.round(cx0 + cw * 0.2), Math.round(cx0 + cw * 0.7)]) {
       if (open) { px(dd, T + 1, 8, T - 3, '#0e0f16'); px(dd + 1, T + 2, 6, 2, '#ffe9a8'); }
       else { px(dd, T + 1, 8, T - 3, '#1a1c2c'); px(dd + 1, T + 2, 6, T - 5, lv.body); px(dd + 4, T + 2, 1, T - 5, '#8d939c'); }

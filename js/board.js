@@ -66,7 +66,7 @@ export function drawBoard(canvas, rows, t, opts = {}) {
   const compact = opts.compact;
   // Columns, in characters.
   const cols = compact
-    ? [['time', 5], ['dest', opts.destChars || 11], ['delay', 3], ['platform', 2]]
+    ? [['time', 5], ['dest', opts.destChars || 11], ['delay', 3], ['platform', 3]]
     : [['time', 5], ['train', 11], ['dest', 16], ['delay', 4], ['platform', 3], ['info', 15]];
   const chars = cols.reduce((s, c) => s + c[1] + 1, 0);
   const maxRows = Math.max(2, opts.rows || 7);

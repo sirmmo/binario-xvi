@@ -35,7 +35,8 @@ async function boot() {
   if (params.get('lang')) settings.lang = params.get('lang');
   if (params.get('voice') === 'off') settings.voice = false;
   const [eng, aj, img] = await Promise.all([
-    engineFromUrl(new URL('game/', location.href)),
+    // ?set=name=value,name=value overrides the game's parameters (for tests: ?set=strike_chance=1).
+    engineFromUrl(new URL('game/', location.href), { params: Object.fromEntries((params.get('set') || '').split(',').filter(Boolean).map((kv) => { const [k, v] = kv.split('='); return [k, Number.isFinite(Number(v)) ? Number(v) : v]; })) }),
     fetch('art/atlas.json').then((r) => r.json()),
     new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = 'art/atlas.png'; }),
   ]);
@@ -650,7 +651,7 @@ function updateHud() {
     <span class="train">${esc(`${s.train} ${s.number} · ${s.time} → ${s.dest}`)}</span>
     <span class="left">${s.cancelled ? esc(t('ui.cancelled')) : esc(t('ui.minutes_left', { m: Math.max(0, left) }))} · ${esc(t('ui.board_platform'))} ${mine ? mine.platform : '?'}</span>
     <span class="coach">${esc(t('ui.coach', { coach: s.coach }))} · ${sector}</span>
-    <span class="app ${s.trueDelay === null ? 'dead' : ''}">📱 ${esc(s.trueDelay !== null ? t('ui.app_delay', { delay: s.trueDelay, platform: s.truePlatform }) : captive ? t('ui.app_captive') : t('ui.app_dead'))}</span>`;
+    <span class="app ${s.trueDelay === null ? 'dead' : ''}">📱 ${esc(s.trueDelay !== null ? (s.trueDelay > 0 ? t('ui.app_delay', { delay: s.trueDelay }) : t('ui.app_on_time')) : captive ? t('ui.app_captive') : t('ui.app_dead'))}</span>`;
   // Stats.
   const bars = [];
   for (const sd of G.stats) {
@@ -824,6 +825,12 @@ function exposeHook() {
       return st;
     },
     setLang(l) { settings.lang = l; applyLang(); },
+    /** Where a cell of the player's level is on the page (CSS pixels), for scripted taps. */
+    cellCenter(x, y) {
+      if (!cam) return null;
+      const r = $('#map').getBoundingClientRect(); const dpr = window.devicePixelRatio || 1;
+      return { x: r.left + ((x + 0.5) * cam.span - cam.cx) / dpr, y: r.top + ((y + 0.5) * cam.span - cam.cy) / dpr };
+    },
     openBoard, openBag, openMenu, closeDialog, toast,
     unlockClasses() { card.classes = G.classes.map((c) => c.id); card.points = 400; card.total = Math.max(card.total, 600); saveCard(); },
   };
