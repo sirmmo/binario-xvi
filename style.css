@@ -194,3 +194,7 @@ dialog form { margin-top: 12px; text-align: right; }
   #where { font-size: 13px; }
   .dotboard { height: 46px; }
 }
+
+/* ---- The code from Dirigente Movimento */
+.code-chip { margin: 0; padding: 6px 10px; border: 2px dashed var(--yellow); border-radius: 6px; color: var(--yellow); font-family: var(--mono); font-size: 18px; text-align: center; }
+.code-in { font: inherit; font-family: var(--mono); font-size: 26px; width: 100%; padding: 8px 10px; text-transform: uppercase; letter-spacing: 2px; background: #07070a; color: var(--yellow); border: 2px solid var(--line); border-radius: 6px; }

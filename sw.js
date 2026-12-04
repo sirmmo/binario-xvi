@@ -20,7 +20,7 @@ const ACHIEVEMENTS = ['preso', 'carrozza-8', 'ristretto-leggendario', 'mai-a-sin
   'ascensore', 'kiss-and-ride', 'piccione'].map((a) => `icons/achievements/${a}.png`);
 const CORE = [
   './', 'index.html', 'style.css', 'manifest.webmanifest', 'achievements.json',
-  'js/main.js', 'js/board.js', 'js/sound.js', 'js/art.js', 'js/achievements.js', 'js/install.js', 'js/wavedash.js',
+  'js/main.js', 'js/board.js', 'js/sound.js', 'js/art.js', 'js/achievements.js', 'js/dirigente.js', 'js/install.js', 'js/wavedash.js',
   'art/atlas.png', 'art/atlas.json', 'fonts/pixelify-sans.woff2', 'fonts/vt323.woff2',
   'vendor/openachievements/openachievements.js', 'vendor/openachievements/openachievements.wasm',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png',

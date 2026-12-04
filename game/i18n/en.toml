@@ -2,6 +2,13 @@
 # Italian (it.toml's [announce]); these [announce] lines are the English subtitles.
 
 [ui]
+dirigente_code = "Station master's code"
+dirigente_text = "Did you run a shift at Bologna Centrale in Dirigente Movimento? Enter the code it gave you at the end: this journey's board will start from your high-speed trains' delays. Your train will be late anyway."
+dirigente_use = "Use the code"
+dirigente_clear = "Remove the code"
+dirigente_preview = "Delays: {list}"
+dirigente_bad = "That does not look like a station master's code (XVI-XXXXX-XXXXX)."
+dirigente_active = "Station master's code {code}: the next journey starts from its delays."
 title = "Binario XVI"
 subtitle = "Passengers are advised that the high-speed train to Venezia S. Lucia is 25 minutes late"
 play = "Set off"

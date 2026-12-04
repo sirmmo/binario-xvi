@@ -2,6 +2,13 @@
 # italiano (questa tabella); in inglese il sottotitolo viene da en.toml.
 
 [ui]
+dirigente_code = "Codice del dirigente"
+dirigente_text = "Hai fatto un turno da dirigente movimento a Bologna Centrale, in Dirigente Movimento? Inserisci qui il codice che ti ha dato a fine turno: il tabellone di questo viaggio partirà dai ritardi dei tuoi treni ad alta velocità. Il tuo treno sarà comunque in ritardo."
+dirigente_use = "Usa il codice"
+dirigente_clear = "Togli il codice"
+dirigente_preview = "Ritardi: {list}"
+dirigente_bad = "Questo non sembra un codice del dirigente (XVI-XXXXX-XXXXX)."
+dirigente_active = "Codice del dirigente {code}: il prossimo viaggio parte dai suoi ritardi."
 title = "Binario XVI"
 subtitle = "Si avvisano i signori passeggeri che il treno alta velocità per Venezia S. Lucia ha 25 minuti di ritardo"
 play = "Parti"

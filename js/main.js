@@ -8,6 +8,7 @@ import { drawBoard, dots, glyphWidth } from './board.js';
 import * as snd from './sound.js';
 import { gameHooks, paintTrain } from './art.js';
 import { trackAchievements } from './achievements.js';
+import { decode as decodeCode, newRunWith, saveWith, loadWith } from './dirigente.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -94,6 +95,7 @@ function bindUi() {
   $('#btn-play').onclick = () => show('classes');
   $('#btn-continue').onclick = () => continueRun();
   $('#btn-card').onclick = () => show('card');
+  $('#btn-code').onclick = () => openCode();
   $('#btn-end-card').onclick = () => show('card');
   $('#btn-ach').onclick = () => window.openachievements?.showList?.() ?? window.openachievements?.toggleList?.();
   $('#btn-how').onclick = () => dialog(`<h3>${esc(t('ui.how'))}</h3>${t('how.text').trim().split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join('')}<p class="r-common"><small>${esc(t('ui.keys_hint'))}</small></p>`);
@@ -163,6 +165,43 @@ function buildClasses() {
   if (card.perks.length) { const n = document.createElement('small'); n.className = 'parody'; n.textContent = t('ui.perk_slots', { slots: G.meta.slots }); pk.append(n); }
 }
 
+// ---------------------------------------------------------------------------------------------
+// The code from Dirigente Movimento
+
+let pendingCode = null;
+
+function openCode() {
+  dialog(`<h3>${esc(t('ui.dirigente_code'))}</h3><p>${esc(t('ui.dirigente_text'))}</p>
+    <p><input id="code-in" type="text" autocomplete="off" spellcheck="false" placeholder="XVI-XXXXX-XXXXX" value="${esc(pendingCode || '')}" class="code-in"></p>
+    <p id="code-msg" class="r-common"></p>
+    <div class="row"><button id="code-ok" class="primary">${esc(t('ui.dirigente_use'))}</button>${pendingCode ? `<button id="code-clear" class="small">${esc(t('ui.dirigente_clear'))}</button>` : ''}</div>`);
+  const input = $('#code-in');
+  const msg = $('#code-msg');
+  const check = () => {
+    const d = decodeCode(input.value);
+    msg.textContent = !input.value.trim() ? '' : d ? t('ui.dirigente_preview', { list: Object.entries(d).map(([k, v]) => `${engine.game.destinations.find((x) => x.id === k)?.name || k} +${v}′`).join(', ') }) : t('ui.dirigente_bad');
+    return d;
+  };
+  input.oninput = check;
+  check();
+  $('#code-ok').onclick = () => {
+    if (!check()) return;
+    pendingCode = input.value.trim().toUpperCase();
+    $('#dlg').close();
+    showCode();
+    show('classes');
+  };
+  const clr = $('#code-clear');
+  if (clr) clr.onclick = () => { pendingCode = null; $('#dlg').close(); showCode(); };
+}
+
+function showCode() {
+  for (const el of document.querySelectorAll('.code-chip')) {
+    el.hidden = !pendingCode;
+    el.textContent = pendingCode ? t('ui.dirigente_active', { code: pendingCode }) : '';
+  }
+}
+
 function saveCard() { store.set(G.meta.key, card); }
 
 function buildCard() {
@@ -193,10 +232,12 @@ function buildCard() {
 // A run
 
 function startRun({ seed, cls }) {
-  st = engine.newRun({ seed, cls, perks: card.active });
+  // A code from Dirigente Movimento, if one was entered: this run's board starts from its delays.
+  st = newRunWith(engine, { seed, cls, perks: card.active }, pendingCode);
+  if (pendingCode) { pendingCode = null; showCode(); }
   ach.reset();
   renderer.invalidate();
-  store.set(KEYS.run, engine.save(st));
+  store.set(KEYS.run, saveWith(engine, st));
   show('game');
   $('#log').replaceChildren();
   toast(t(`log.level.${st.levels[st.p.lvl].id}`));
@@ -207,7 +248,7 @@ function continueRun() {
   const saved = store.get(KEYS.run, null);
   if (!saved) return;
   try {
-    st = engine.load(saved);
+    st = loadWith(engine, saved);
     ach.reset();
     renderer.invalidate();
     show('game');
@@ -233,7 +274,7 @@ function play(cmd) {
   handleOut(st.out);
   if (st.p.lvl !== lvl) renderer.invalidate();
   if (st.end) finishRun();
-  else store.set(KEYS.run, engine.save(st));
+  else store.set(KEYS.run, saveWith(engine, st));
   updateHud();
   return true;
 }
@@ -303,7 +344,7 @@ function finishRun() {
 
 function downloadSave() {
   if (!st) return;
-  const blob = new Blob([JSON.stringify(engine.save(st))], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify(saveWith(engine, st))], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `binario-xvi-${st.seed}.json`;

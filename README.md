@@ -115,6 +115,17 @@ Sources: [Bologna Centrale railway station (Wikipedia)](https://en.wikipedia.org
 [RFI, the north-south road and the Kiss & Ride access (2021)](https://www.rfi.it/it/news-e-media/comunicati-stampa-e-news/2021/6/15/rfi---bologna--nuovo-asse-nord-sud--aperto-il-tunnel-stradale-fr.html);
 [Marconi Express (Wikipedia)](https://en.wikipedia.org/wiki/Marconi_Express).
 
+### The station master's code
+
+[Dirigente Movimento](https://ingmmo.com/dirigente-movimento/), the signal-box game by the same
+author, ends every shift at Bologna Centrale with a short code (`XVI-` and ten characters): the
+delays its high-speed trains left with, one per destination (Venezia, Milano, Torino, Roma,
+Napoli, Firenze). Enter it from the title menu, **Codice del dirigente**, and the next journey's
+board starts from those delays: every train on it is as late as the station master left it.
+Only the base delays change: your train is still always late (if the code says it left on
+time, the first slip comes as ever), never early, and the delay only grows. The run keeps the
+code, its save carries it, and it replays the same (`js/dirigente.js`, `tests/dirigente.test.mjs`).
+
 ## The game folder
 
 The rules are all in `game/`, on the OpenRogue engine (vendored in `vendor/openrogue/` by
